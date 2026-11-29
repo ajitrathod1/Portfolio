@@ -78,10 +78,17 @@ const SKILL_DETAILS = {
   }
 };
 
+let skillModalCloseTimer = null;
+
 function openSkillModal(skillKey) {
   const modal = document.getElementById('skillModal');
   const data = SKILL_DETAILS[skillKey];
   if (!modal || !data) return;
+
+  if (skillModalCloseTimer) {
+    clearTimeout(skillModalCloseTimer);
+    skillModalCloseTimer = null;
+  }
 
   document.getElementById('skillModalCategory').textContent = data.category;
   document.getElementById('skillModalTag').textContent = data.tag;
@@ -100,8 +107,18 @@ function openSkillModal(skillKey) {
     )
     .join('');
 
-  modal.hidden = false;
-  document.body.style.overflow = 'hidden';
+  if (modal.hidden) {
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        modal.classList.add('is-open');
+      });
+    });
+  } else {
+    modal.classList.add('is-open');
+  }
+
   const closeBtn = document.getElementById('closeSkillModalBtn');
   if (closeBtn) closeBtn.focus();
 }
@@ -109,8 +126,12 @@ function openSkillModal(skillKey) {
 function closeSkillModal() {
   const modal = document.getElementById('skillModal');
   if (!modal || modal.hidden) return;
-  modal.hidden = true;
+  modal.classList.remove('is-open');
   document.body.style.overflow = '';
+  skillModalCloseTimer = setTimeout(() => {
+    modal.hidden = true;
+    skillModalCloseTimer = null;
+  }, 280);
 }
 
 /**
@@ -272,7 +293,7 @@ function initHero3DScene() {
   if (typeof window.THREE === 'undefined') {
     const ctx = canvas.getContext('2d');
     let t = 0;
-    let isExploded = false;
+    let isExploded = true;
 
     const resize2D = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -637,8 +658,8 @@ function initHero3DScene() {
   window.addEventListener('resize', handleResize);
 
   let buildStartTime = performance.now();
-  let isExploded = false;
-  let explodeProgress = 0;
+  let isExploded = true;
+  let explodeProgress = 1;
 
   let targetRotY = -0.22;
   let targetRotX = 0.08;
