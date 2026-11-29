@@ -256,20 +256,20 @@ function initHero3DScene() {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
-  camera.position.set(0.0, 0.72, 7.35);
+  camera.position.set(0.0, 0.72, 7.65);
   camera.lookAt(0.0, 0.02, 0);
 
   const hemiLight = new THREE.HemisphereLight(0xffffff, 0xb8b5ae, 0.68);
   scene.add(hemiLight);
 
   const keyLight = new THREE.DirectionalLight(0xfffaf0, 1.05);
-  keyLight.position.set(4.5, 6.5, 5.5);
+  keyLight.position.set(1.6, 8.2, 4.4);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.width = 1024;
   keyLight.shadow.mapSize.height = 1024;
   keyLight.shadow.camera.near = 1;
-  keyLight.shadow.camera.far = 20;
-  const d = 3.6;
+  keyLight.shadow.camera.far = 22;
+  const d = 5.5;
   keyLight.shadow.camera.left = -d;
   keyLight.shadow.camera.right = d;
   keyLight.shadow.camera.top = d;
@@ -286,8 +286,8 @@ function initHero3DScene() {
   scene.add(rimLight);
 
   const shadowPlane = new THREE.Mesh(
-    new THREE.PlaneGeometry(16, 16),
-    new THREE.ShadowMaterial({ opacity: 0.085 })
+    new THREE.PlaneGeometry(24, 24),
+    new THREE.ShadowMaterial({ opacity: 0.065 })
   );
   shadowPlane.rotation.x = -Math.PI / 2;
   shadowPlane.position.y = -1.78;
@@ -484,10 +484,10 @@ function initHero3DScene() {
     if (!width || !height) return;
     const aspect = width / height;
     camera.aspect = aspect;
-    // Pull camera slightly back on narrow phone viewports so 3D blocks never clip horizontally
-    camera.position.z = aspect < 1.05
-      ? Math.min(9.8, 7.35 * (1.05 / Math.max(0.68, aspect)))
-      : 7.35;
+    // Pull camera back on narrower aspect ratios so shapes and floor shadow stay inside canvas
+    camera.position.z = aspect < 1.15
+      ? Math.min(10.2, 7.65 * (1.15 / Math.max(0.68, aspect)))
+      : 7.65;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
   }
