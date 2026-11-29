@@ -626,18 +626,39 @@ document.addEventListener('DOMContentLoaded', () => {
     revealBlocks.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // Education Tabs Switcher
+  // Fluid iPhone-Style Spring Pill Slider Helper
+  function moveSlider(sliderEl, targetEl) {
+    if (!sliderEl) return;
+    if (!targetEl) {
+      sliderEl.style.opacity = '0';
+      return;
+    }
+    sliderEl.style.opacity = '1';
+    sliderEl.style.width = `${targetEl.offsetWidth}px`;
+    sliderEl.style.transform = `translate3d(${targetEl.offsetLeft}px, 0, 0)`;
+  }
+
+  // Education Tabs Switcher with iPhone Fluid Slider
+  const eduTabsWrap = document.getElementById('eduTabs');
+  const eduSlider = document.getElementById('eduSlider');
   const eduTabs = document.querySelectorAll('.edu-tab');
   const eduPanels = document.querySelectorAll('.edu-panel');
+  let activeEduTab = document.querySelector('.edu-tab.is-active');
+
+  if (activeEduTab) {
+    moveSlider(eduSlider, activeEduTab);
+  }
 
   eduTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const target = tab.dataset.eduTab;
+      activeEduTab = tab;
       eduTabs.forEach((t) => {
         const active = t === tab;
         t.classList.toggle('is-active', active);
         t.setAttribute('aria-selected', String(active));
       });
+      moveSlider(eduSlider, tab);
       eduPanels.forEach((panel) => {
         panel.hidden = panel.dataset.eduPanel !== target;
       });
@@ -728,19 +749,53 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Active Navigation Pill Highlight
+  // Fluid iPhone-Style Navbar Pill Highlight (Glides smoothly on scroll, hover & click)
   const sections = document.querySelectorAll('main > section[id]');
+  const navPill = document.getElementById('navPill');
+  const navSlider = document.getElementById('navSlider');
   const navLinks = document.querySelectorAll('.nav-link');
+  let activeNavLink = null;
+  let scrollLockUntil = 0;
+
+  function setActiveNav(link) {
+    activeNavLink = link || null;
+    navLinks.forEach((l) => l.classList.toggle('is-active', l === link));
+    moveSlider(navSlider, activeNavLink);
+  }
+
+  if (navPill) {
+    navLinks.forEach((link) => {
+      link.addEventListener('mouseenter', () => {
+        navLinks.forEach((l) => l.classList.toggle('is-hovered', l === link));
+        moveSlider(navSlider, link);
+      });
+
+      link.addEventListener('click', () => {
+        scrollLockUntil = performance.now() + 750;
+        setActiveNav(link);
+      });
+    });
+
+    navPill.addEventListener('mouseleave', () => {
+      navLinks.forEach((l) => l.classList.remove('is-hovered'));
+      moveSlider(navSlider, activeNavLink);
+    });
+  }
 
   const navObserver = new IntersectionObserver(
     (entries) => {
+      if (performance.now() < scrollLockUntil) return;
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           const activeId = entry.target.id;
-          navLinks.forEach((link) => {
-            const match = activeId !== 'hero' && link.getAttribute('href') === `#${activeId}`;
-            link.classList.toggle('is-active', match);
-          });
+          if (activeId === 'hero' || activeId === 'contact') {
+            setActiveNav(null);
+            return;
+          }
+          const matched = Array.from(navLinks).find(
+            (link) => link.getAttribute('href') === `#${activeId}`
+          );
+          if (matched) setActiveNav(matched);
         }
       });
     },
@@ -748,6 +803,18 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
   sections.forEach((sec) => navObserver.observe(sec));
+
+  window.addEventListener('resize', () => {
+    moveSlider(navSlider, activeNavLink);
+    if (activeEduTab) moveSlider(eduSlider, activeEduTab);
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      moveSlider(navSlider, activeNavLink);
+      if (activeEduTab) moveSlider(eduSlider, activeEduTab);
+    });
+  }
 
   // Fullscreen Resume PDF Viewer Modal
   const openResumeBtn = document.getElementById('openResumeFullscreenBtn');
