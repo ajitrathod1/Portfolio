@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AJIT RATHOD — Software Engineer (Java • SQL • Backend Systems)</title>
+  <meta name="description" content="Ajit Rathod — Aspiring Software Engineer building normalized MySQL schemas, Java JDBC backend applications, and clean REST APIs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar (8rem height, floating white pill) -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-mark" aria-label="Ajit Rathod Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">AJIT.RATHOD</span>
+        <span class="mint-tag mint-tag--sm">OPEN TO WORK</span>
+      </a>
+
+      <nav class="nav-pill" aria-label="Primary Navigation">
+        <a href="#work" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#resume" class="nav-link">Resume</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-dark nav-cta">Let's Talk</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="mobile-nav-inner">
+        <a href="#work" class="mobile-nav-link">Projects</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#experience" class="mobile-nav-link">Experience</a>
+        <a href="#education" class="mobile-nav-link">Education</a>
+        <a href="#resume" class="mobile-nav-link">Resume</a>
+        <a href="#contact" class="btn btn-dark mobile-nav-cta">Let's Talk</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section: Name + About Me + Open-Canvas 3D Building Blocks -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-meta hero-reveal" style="--delay: 0ms;">
+            <span class="mint-tag">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              ASPIRING SOFTWARE ENGINEER
+            </span>
+            <span class="mono-label mono-strong">VIJAYAPURA, IN • B.E. CSE '26</span>
+          </div>
+
+          <h1 class="display-xl hero-headline hero-reveal" style="--delay: 60ms;">
+            AJIT<br />
+            RATHOD.
+          </h1>
+
+          <!-- About Me Block Right After Name -->
+          <div class="hero-about hero-reveal" style="--delay: 120ms;">
+            <span class="mono-label mono-strong">00 // ABOUT ME</span>
+            <p class="hero-subtitle">
+              I'm an aspiring Software Engineer with strong fundamentals in <strong>Core Java (OOP, Collections, Exception Handling)</strong> and <strong>SQL</strong>. I build database-driven applications with <strong>Java JDBC</strong> and <strong>MySQL</strong>—focusing on 3NF normalized schemas, query optimization, transaction safety, and solving real-world engineering problems with DSA.
+            </p>
+          </div>
+
+          <!-- Typographic Spec Line -->
+          <div class="hero-metrics hero-reveal" style="--delay: 180ms;">
+            <div class="hero-metric">
+              <strong class="metric-val" data-count-target="60" data-count-prefix="~" data-count-suffix="% FASTER">~60% FASTER</strong>
+              <span class="mono-label">INDEXED MYSQL QUERIES</span>
+            </div>
+            <div class="hero-metric">
+              <strong class="metric-val">3NF + ACID</strong>
+              <span class="mono-label">COMMIT / ROLLBACK SAFETY</span>
+            </div>
+            <div class="hero-metric">
+              <strong class="metric-val">7.1 CGPA</strong>
+              <span class="mono-label">B.E. COMPUTER SCIENCE</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-row hero-reveal" style="--delay: 240ms;">
+            <a href="#work" class="btn btn-dark">Explore Projects</a>
+            <a href="#resume" class="btn btn-ghost">Resume PDF</a>
+            <button type="button" class="btn btn-text" id="copyEmailHeroBtn" data-email="ajitrathod0805@gmail.com">
+              Copy Email →
+            </button>
+          </div>
+        </div>
+
+        <!-- Open-Canvas 3D Building Blocks -->
+        <div class="hero-visual hero-reveal" style="--delay: 100ms;">
+          <figure class="hero-figure">
+            <div class="hero-3d-wrap" id="hero3dWrap">
+              <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-label="Interactive 3D rounded building blocks representing Java, MySQL, JDBC, REST, SQL, and DSA"></canvas>
+            </div>
+            <figcaption class="hero-caption">
+              <span class="mono-label mono-strong">FIG 01 — MODULAR STACK (DRAG 360°)</span>
+              <div class="stage-controls">
+                <button type="button" class="stage-btn" id="replayBuildBtn" title="Replay building-block assembly animation">
+                  ↻ REBUILD
+                </button>
+                <button type="button" class="stage-btn" id="toggleExplodeBtn" aria-pressed="false" title="Toggle assembled vs exploded view">
+                  ⊞ EXPLODE
+                </button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Continuous Brutalist Dev Stack Ticker -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>JAVA CORE • OOP • COLLECTIONS</span>
+        <span class="marquee-dot"></span>
+        <span>JDBC &amp; PREPAREDSTATEMENT</span>
+        <span class="marquee-dot"></span>
+        <span>MYSQL • 3NF NORMALIZATION</span>
+        <span class="marquee-dot"></span>
+        <span>B-TREE INDEXING (~60% FASTER)</span>
+        <span class="marquee-dot"></span>
+        <span>ACID COMMIT / ROLLBACK</span>
+        <span class="marquee-dot"></span>
+        <span>REST APIS &amp; POSTMAN</span>
+        <span class="marquee-dot"></span>
+        <span>DATA STRUCTURES &amp; ALGORITHMS</span>
+        <span class="marquee-dot"></span>
+        <span>JAVA CORE • OOP • COLLECTIONS</span>
+        <span class="marquee-dot"></span>
+        <span>JDBC &amp; PREPAREDSTATEMENT</span>
+        <span class="marquee-dot"></span>
+        <span>MYSQL • 3NF NORMALIZATION</span>
+        <span class="marquee-dot"></span>
+        <span>B-TREE INDEXING (~60% FASTER)</span>
+        <span class="marquee-dot"></span>
+        <span>ACID COMMIT / ROLLBACK</span>
+        <span class="marquee-dot"></span>
+        <span>REST APIS &amp; POSTMAN</span>
+        <span class="marquee-dot"></span>
+        <span>DATA STRUCTURES &amp; ALGORITHMS</span>
+      </div>
+    </div>
+
+    <!-- Dev-Type Projects Showcase (Editorial Breakdown + Live Interactive Code/SQL/API Console) -->
+    <section class="section-canvas" id="work">
+      <div class="container">
+        <div class="section-header reveal-block">
+          <div>
+            <span class="mono-label mono-strong">01 / ENGINEERING BUILDS</span>
+            <h2 class="display-md">PROJECTS</h2>
+          </div>
+          <span class="mono-label">BACKEND ARCHITECTURE • SQL • REST</span>
+        </div>
+
+        <div class="dev-projects-stack">
+          <!-- Project 01: Slides & Scales In from LEFT -->
+          <article class="dev-project-card reveal-block reveal-from-left">
+            <div class="dev-project-info">
+              <div class="dev-project-head">
+                <span class="mono-label mono-strong">PRJ // 01</span>
+                <span class="mint-tag">JAVA + MYSQL</span>
+              </div>
+
+              <h3 class="heading-md">INVENTORY MANAGEMENT SYSTEM</h3>
+
+              <p class="row-desc">
+                Database-driven inventory &amp; order backend built on a <strong>3NF normalized 7-table MySQL schema</strong> with parameterized <code>PreparedStatement</code> CRUD. Enforces atomic <code>COMMIT / ROLLBACK</code> stock updates under concurrent orders and serves Postman-verified REST endpoints.
+              </p>
+
+              <!-- Visual Query Optimization Benchmark Bar -->
+              <div class="benchmark-box">
+                <div class="benchmark-head">
+                  <span class="mono-label mono-strong">QUERY LATENCY BENCHMARK (INDEXED COLUMNS)</span>
+                  <span class="mint-tag mint-tag--sm">~60% FASTER</span>
+                </div>
+                <div class="benchmark-bars">
+                  <div class="bench-row">
+                    <span class="mono-label">UNINDEXED SCAN</span>
+                    <div class="bench-track"><div class="bench-fill bench-fill--base" style="--target-w: 100%;"></div></div>
+                  </div>
+                  <div class="bench-row">
+                    <span class="mono-label mono-strong">INDEXED LOOKUP</span>
+                    <div class="bench-track"><div class="bench-fill bench-fill--fast" style="--target-w: 40%;"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dev-project-foot">
+                <div class="inline-tags">
+                  <span class="mono-pill">JAVA</span>
+                  <span class="mono-pill">JDBC</span>
+                  <span class="mono-pill">MYSQL</span>
+                  <span class="mono-pill">REST APIS</span>
+                  <span class="mono-pill">OOP</span>
+                </div>
+                <a href="https://github.com/ajitrathod1?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+                  View on GitHub ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive Dev Console (Strictly Resume-Verified Stack & Features) -->
+            <div class="dev-console" data-project="inventory">
+              <div class="dev-console-bar">
+                <div class="dev-tabs" role="tablist" aria-label="Inventory System Implementation Details">
+                  <button type="button" class="dev-tab is-active" data-console-tab="stack" role="tab" aria-selected="true">STACK &amp; DB</button>
+                  <button type="button" class="dev-tab" data-console-tab="flow" role="tab" aria-selected="false">API &amp; REPORTS</button>
+                </div>
+                <button type="button" class="copy-code-btn" data-copy-console="inventory">COPY</button>
+              </div>
+              <pre class="dev-code"><code class="dev-code-target"></code></pre>
+            </div>
+          </article>
+
+          <!-- Project 02: Slides & Scales In from RIGHT -->
+          <article class="dev-project-card reveal-block reveal-from-right">
+            <div class="dev-project-info">
+              <div class="dev-project-head">
+                <span class="mono-label mono-strong">PRJ // 02</span>
+                <span class="mint-tag">JAVA + MYSQL</span>
+              </div>
+
+              <h3 class="heading-md">LIBRARY MANAGEMENT SYSTEM</h3>
+
+              <p class="row-desc">
+                Relational library workflow engine built across <strong>6 foreign-key-constrained 3NF tables</strong> to eliminate orphan records. Handles book search, borrow/return flows, automated <code>DATEDIFF</code> overdue fine calculation inside transactions, and indexed defaulter analytics.
+              </p>
+
+              <!-- Architecture Guarantees Strip -->
+              <div class="guarantee-strip">
+                <div class="guarantee-chip">
+                  <span class="mono-label">SCHEMA</span>
+                  <strong>6 TABLES • 3NF</strong>
+                </div>
+                <div class="guarantee-chip">
+                  <span class="mono-label">FINE ENGINE</span>
+                  <strong>DATEDIFF() + TXN</strong>
+                </div>
+                <div class="guarantee-chip">
+                  <span class="mono-label">INTEGRITY</span>
+                  <strong>0 ORPHAN ROWS</strong>
+                </div>
+              </div>
+
+              <div class="dev-project-foot">
+                <div class="inline-tags">
+                  <span class="mono-pill">JAVA</span>
+                  <span class="mono-pill">JDBC</span>
+                  <span class="mono-pill">MYSQL</span>
+                  <span class="mono-pill">REST APIS</span>
+                  <span class="mono-pill">OOP</span>
+                </div>
+                <a href="https://github.com/ajitrathod1?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+                  View on GitHub ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive Dev Console (Strictly Resume-Verified Stack & Features) -->
+            <div class="dev-console" data-project="library">
+              <div class="dev-console-bar">
+                <div class="dev-tabs" role="tablist" aria-label="Library System Implementation Details">
+                  <button type="button" class="dev-tab is-active" data-console-tab="stack" role="tab" aria-selected="true">STACK &amp; DB</button>
+                  <button type="button" class="dev-tab" data-console-tab="flow" role="tab" aria-selected="false">API &amp; REPORTS</button>
+                </div>
+                <button type="button" class="copy-code-btn" data-copy-console="library">COPY</button>
+              </div>
+              <pre class="dev-code"><code class="dev-code-target"></code></pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section (Inverted Dark Top-Arc) -->
+    <section class="top-arc-dark" id="skills">
+      <div class="container">
+        <div class="section-header reveal-block">
+          <div>
+            <span class="mono-label mono-label--light">02 / TECHNICAL CAPABILITIES</span>
+            <h2 class="display-md text-white">SKILLS &amp; STACK</h2>
+          </div>
+          <div class="profile-verify-links">
+            <a href="https://github.com/ajitrathod1" target="_blank" rel="noopener noreferrer" class="social-link">GITHUB: AJITRATHOD1 ↗</a>
+            <a href="https://www.linkedin.com/in/ajit-rathod-2067552a1/" target="_blank" rel="noopener noreferrer" class="social-link">LINKEDIN ↗</a>
+          </div>
+        </div>
+
+        <div class="skills-list">
+          <div class="skill-row reveal-block">
+            <div class="skill-category">
+              <span class="mono-label mono-label--light">01 // LANGUAGES</span>
+              <h3 class="heading-sm text-white">PROGRAMMING</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill skill-pill--mint">Java (Core, OOP, Collections, Exception Handling)</span>
+              <span class="skill-pill skill-pill--mint">SQL</span>
+            </div>
+          </div>
+
+          <div class="skill-row reveal-block">
+            <div class="skill-category">
+              <span class="mono-label mono-label--light">02 // DATABASES</span>
+              <h3 class="heading-sm text-white">MYSQL &amp; DATA MODELING</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill skill-pill--mint">MySQL</span>
+              <span class="skill-pill">Joins</span>
+              <span class="skill-pill">Indexing</span>
+              <span class="skill-pill">Normalization (3NF)</span>
+              <span class="skill-pill">Transactions (ACID)</span>
+              <span class="skill-pill">Stored Procedures</span>
+              <span class="skill-pill">Triggers</span>
+            </div>
+          </div>
+
+          <div class="skill-row reveal-block">
+            <div class="skill-category">
+              <span class="mono-label mono-label--light">03 // COMPUTER SCIENCE</span>
+              <h3 class="heading-sm text-white">CORE FUNDAMENTALS</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill skill-pill--mint">Data Structures &amp; Algorithms</span>
+              <span class="skill-pill">DBMS</span>
+              <span class="skill-pill">OOP</span>
+              <span class="skill-pill">Operating Systems</span>
+              <span class="skill-pill">Computer Networks</span>
+            </div>
+          </div>
+
+          <div class="skill-row reveal-block">
+            <div class="skill-category">
+              <span class="mono-label mono-label--light">04 // WEB &amp; WORKFLOW</span>
+              <h3 class="heading-sm text-white">WEB BASICS &amp; TOOLS</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">HTML5</span>
+              <span class="skill-pill">CSS3</span>
+              <span class="skill-pill">JavaScript</span>
+              <span class="skill-pill skill-pill--mint">Git &amp; GitHub</span>
+              <span class="skill-pill">Postman</span>
+              <span class="skill-pill">VS Code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section (White Top-Arc) -->
+    <section class="top-arc-white" id="experience">
+      <div class="container">
+        <div class="section-header reveal-block">
+          <div>
+            <span class="mono-label mono-strong">03 / PRACTICAL ENGINEERING</span>
+            <h2 class="display-md">EXPERIENCE</h2>
+          </div>
+          <span class="mono-label">BACKEND LABS &amp; DATABASE BUILDS</span>
+        </div>
+
+        <div class="experience-list">
+          <article class="exp-row reveal-block">
+            <div class="exp-meta">
+              <span class="mint-tag">2022 — 2026</span>
+              <span class="mono-label mono-strong">JAVA + MYSQL</span>
+            </div>
+            <div class="exp-main">
+              <h3 class="heading-sm">DATABASE-DRIVEN BACKEND APPLICATION ENGINEERING</h3>
+              <p class="row-desc">
+                Designed and built multi-table normalized console &amp; REST-enabled applications using Java JDBC and <code>PreparedStatement</code>. Enforced 3NF schema integrity, concurrent transaction rollback safety, and ~60% faster indexed queries verified through Postman request/response flows.
+              </p>
+            </div>
+            <div class="exp-tags">
+              <span class="mono-pill">JDBC</span>
+              <span class="mono-pill">ACID</span>
+              <span class="mono-pill">POSTMAN</span>
+            </div>
+          </article>
+
+          <article class="exp-row reveal-block">
+            <div class="exp-meta">
+              <span class="mint-tag">DSA &amp; PROBLEM SOLVING</span>
+              <span class="mono-label mono-strong">CONTINUOUS</span>
+            </div>
+            <div class="exp-main">
+              <h3 class="heading-sm">ALGORITHMIC PROBLEM SOLVING &amp; QUERY TUNING</h3>
+              <p class="row-desc">
+                Practicing Data Structures &amp; Algorithms in Core Java alongside SQL query optimization — focusing on time/space complexity, indexed lookups, multi-table aggregations, stored procedures, and trigger-based integrity.
+              </p>
+            </div>
+            <div class="exp-tags">
+              <span class="mono-pill">JAVA DSA</span>
+              <span class="mono-pill">INDEXING</span>
+              <span class="mono-pill">SQL</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Tab Section -->
+    <section class="section-canvas" id="education">
+      <div class="container">
+        <div class="section-header reveal-block">
+          <div>
+            <span class="mono-label mono-strong">04 / ACADEMIC &amp; CREDENTIALS</span>
+            <h2 class="display-md">EDUCATION</h2>
+          </div>
+
+          <div class="edu-tabs" role="tablist" aria-label="Education categories">
+            <button type="button" class="edu-tab is-active" data-edu-tab="degree" role="tab" aria-selected="true">DEGREE</button>
+            <button type="button" class="edu-tab" data-edu-tab="training" role="tab" aria-selected="false">TRAINING</button>
+            <button type="button" class="edu-tab" data-edu-tab="coursework" role="tab" aria-selected="false">COURSEWORK</button>
+          </div>
+        </div>
+
+        <div class="edu-panel-wrap reveal-block" id="eduPanelWrap">
+          <!-- Degree Tab Panel -->
+          <div class="edu-panel" data-edu-panel="degree">
+            <div class="editorial-row editorial-row--white">
+              <div class="editorial-index">
+                <span class="mono-label mono-strong">2022 — 2026</span>
+                <span class="mint-tag">B.E. CSE</span>
+              </div>
+              <div class="editorial-main">
+                <h3 class="heading-sm">BACHELOR OF ENGINEERING — COMPUTER SCIENCE</h3>
+                <p class="row-desc">
+                  BLDEA's V.P. Dr. P.G. Halakatti College of Engineering and Technology, Vijayapura. Focused on Java software engineering, relational database design, and core computer science systems.
+                </p>
+              </div>
+              <div class="editorial-meta">
+                <div class="inline-tags">
+                  <span class="mono-pill">CGPA: 7.1 / 10</span>
+                  <span class="mono-pill">VIJAYAPURA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Training Tab Panel -->
+          <div class="edu-panel" data-edu-panel="training" hidden>
+            <div class="editorial-row editorial-row--white">
+              <div class="editorial-index">
+                <span class="mono-label mono-strong">PROGRAM 01</span>
+                <span class="mint-tag">TAP ACADEMY</span>
+              </div>
+              <div class="editorial-main">
+                <h3 class="heading-sm">FULL STACK JAVA DEVELOPMENT</h3>
+                <p class="row-desc">
+                  Formal training track in Core Java, Object-Oriented Programming, Collections Framework, Exception Handling, JDBC, MySQL, and web basics (HTML5, CSS3, JavaScript).
+                </p>
+              </div>
+              <div class="editorial-meta">
+                <div class="inline-tags">
+                  <span class="mono-pill">JAVA</span>
+                  <span class="mono-pill">FULL STACK</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="editorial-row editorial-row--white">
+              <div class="editorial-index">
+                <span class="mono-label mono-strong">PROGRAM 02</span>
+                <span class="mint-tag">SQLBOLT / HACKERRANK</span>
+              </div>
+              <div class="editorial-main">
+                <h3 class="heading-sm">SQL &amp; MYSQL CERTIFICATION PRACTICE</h3>
+                <p class="row-desc">
+                  Completed SQLBolt interactive curriculum and HackerRank (MySQL) query challenges covering relational joins, subqueries, aggregations, and schema design.
+                </p>
+              </div>
+              <div class="editorial-meta">
+                <div class="inline-tags">
+                  <span class="mono-pill">MYSQL</span>
+                  <span class="mono-pill">SQL</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coursework Tab Panel -->
+          <div class="edu-panel" data-edu-panel="coursework" hidden>
+            <div class="editorial-row editorial-row--white">
+              <div class="editorial-index">
+                <span class="mono-label mono-strong">CORE CS</span>
+                <span class="mint-tag">SUBJECTS</span>
+              </div>
+              <div class="editorial-main">
+                <h3 class="heading-sm">DATA STRUCTURES, DBMS, OS &amp; COMPUTER NETWORKS</h3>
+                <p class="row-desc">
+                  Core academic foundation covering Data Structures &amp; Algorithms, Database Management Systems (3NF, ACID, Indexing), Object-Oriented Programming, Operating Systems, and Computer Networks.
+                </p>
+              </div>
+              <div class="editorial-meta">
+                <div class="inline-tags">
+                  <span class="mono-pill">DSA</span>
+                  <span class="mono-pill">DBMS</span>
+                  <span class="mono-pill">OS</span>
+                  <span class="mono-pill">CN</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume Document Strip + On-Demand Fullscreen PDF Modal (Not Pre-Expanded) -->
+    <section class="section-canvas section-resume" id="resume">
+      <div class="container">
+        <div class="section-header reveal-block">
+          <div>
+            <span class="mono-label mono-strong">05 / CURRICULUM VITAE</span>
+            <h2 class="display-md">RESUME</h2>
+          </div>
+          <span class="mono-label">1-PAGE ATS PDF • UPDATED 2026</span>
+        </div>
+
+        <div class="resume-bar reveal-block">
+          <div class="resume-bar-info">
+            <div class="resume-bar-badges">
+              <span class="mint-tag">PDF • 1 PAGE</span>
+              <span class="mono-label mono-strong">AJIT-RATHOD-RESUME.PDF</span>
+            </div>
+            <h3 class="heading-sm">AJIT RATHOD — SOFTWARE ENGINEER CV</h3>
+            <p class="row-desc">
+              Includes Core Java, MySQL 3NF schemas, ~60% indexed query optimization, Inventory &amp; Library Management Systems, TAP Academy training, and B.E. CSE academic credentials.
+            </p>
+          </div>
+
+          <div class="resume-bar-actions">
+            <button type="button" class="btn btn-dark" id="openResumeFullscreenBtn">
+              View in Fullscreen ⛶
+            </button>
+            <a href="assets/Ajit-Rathod-Resume.pdf" download="Ajit-Rathod-Resume.pdf" class="btn btn-mint">
+              Download PDF ↓
+            </a>
+            <a href="assets/Ajit-Rathod-Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              Open in New Tab ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal-block">
+          <div class="contact-left">
+            <div class="hero-meta">
+              <span class="mint-tag">06 / GET IN TOUCH</span>
+              <span class="mono-label mono-label--light">+91 7829391713</span>
+            </div>
+            <h2 class="display-lg text-white">
+              LET'S BUILD<br />
+              SOMETHING<br />
+              SOLID.
+            </h2>
+            <p class="text-smoke contact-copy">
+              Open to Software Engineer, Java Backend Developer, and Database Engineering opportunities. Let's connect.
+            </p>
+
+            <div class="voltage-email-wrap">
+              <span class="mono-label mono-label--light">DIRECT EMAIL</span>
+              <button type="button" class="voltage-email" id="copyEmailFooterBtn" data-email="ajitrathod0805@gmail.com">
+                ajitrathod0805@gmail.com
+              </button>
+              <span class="copy-toast" id="copyToast" aria-live="polite">COPIED TO CLIPBOARD</span>
+            </div>
+
+            <div class="social-row">
+              <a href="https://github.com/ajitrathod1" target="_blank" rel="noopener noreferrer" class="social-link">GITHUB ↗</a>
+              <a href="https://www.linkedin.com/in/ajit-rathod-2067552a1/" target="_blank" rel="noopener noreferrer" class="social-link">LINKEDIN ↗</a>
+              <a href="tel:+917829391713" class="social-link">+91 7829391713</a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-header">
+              <span class="mono-label mono-label--light">SEND AN EMAIL</span>
+              <span class="voltage-dot" aria-hidden="true"></span>
+            </div>
+
+            <div class="field">
+              <label for="senderName" class="mono-label mono-label--light">YOUR NAME</label>
+              <input id="senderName" name="name" type="text" placeholder="Hiring Manager / Recruiter" required />
+            </div>
+
+            <div class="field">
+              <label for="senderEmail" class="mono-label mono-label--light">EMAIL ADDRESS</label>
+              <input id="senderEmail" name="email" type="email" placeholder="you@company.com" required />
+            </div>
+
+            <div class="field">
+              <label for="senderBrief" class="mono-label mono-label--light">ROLE OR MESSAGE</label>
+              <textarea id="senderBrief" name="brief" rows="4" placeholder="Role details, interview slot, or engineering inquiry..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-mint btn-full" id="submitBriefBtn">
+              Compose Email →
+            </button>
+            <p class="form-status mono-label" id="formStatus" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compact Dark Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="mono-label mono-label--light">© 2026 AJIT RATHOD — VIJAYAPURA, INDIA</span>
+      <div class="footer-right">
+        <span class="mono-label mono-label--light" id="localClock">IST --:--</span>
+        <a href="#top" class="mono-label footer-top-link">BACK TO TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Resume PDF Overlay (Opens only when user clicks View in Fullscreen) -->
+  <div class="pdf-fullscreen-modal" id="resumeFullscreenModal" hidden role="dialog" aria-modal="true" aria-label="Resume PDF Fullscreen Viewer">
+    <div class="pdf-modal-topbar">
+      <div class="pdf-file-meta">
+        <span class="mint-tag mint-tag--sm">PDF • 1 PAGE</span>
+        <span class="mono-label mono-label--light">AJIT-RATHOD-RESUME.PDF</span>
+      </div>
+      <div class="pdf-modal-actions">
+        <a href="assets/Ajit-Rathod-Resume.pdf" download="Ajit-Rathod-Resume.pdf" class="btn btn-mint btn-sm">
+          Download PDF ↓
+        </a>
+        <a href="assets/Ajit-Rathod-Resume.pdf" target="_blank" rel="noopener noreferrer" class="stage-btn">
+          New Tab ↗
+        </a>
+        <button type="button" class="stage-btn" id="closeResumeFullscreenBtn" aria-label="Close Fullscreen Resume">
+          CLOSE [ESC]
+        </button>
+      </div>
+    </div>
+    <div class="pdf-modal-body">
+      <object
+        data="assets/Ajit-Rathod-Resume.pdf#view=FitH"
+        type="application/pdf"
+        class="pdf-modal-frame"
+        aria-label="Ajit Rathod Fullscreen Resume PDF"
+      >
+        <div class="pdf-summary-fallback">
+          <span class="mint-tag">RESUME SUMMARY</span>
+          <h3 class="heading-sm text-white">AJIT RATHOD — SOFTWARE ENGINEER</h3>
+          <p class="row-desc text-smoke">
+            Inline PDF preview is not supported in this browser. Download or open the PDF directly.
+          </p>
+          <a href="assets/Ajit-Rathod-Resume.pdf" download="Ajit-Rathod-Resume.pdf" class="btn btn-mint">
+            Download Ajit Rathod Resume ↓
+          </a>
+        </div>
+      </object>
+    </div>
+  </div>
+
+  <!-- Three.js r147 UMD build for smooth beveled 3D blocks + offline Canvas2D fallback in script.js -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
