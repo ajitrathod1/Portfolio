@@ -1,74 +1,42 @@
 'use strict';
 
 /**
- * Strictly Resume-Verified Implementation Specs for Ajit's Projects
+ * Resume-Verified Implementation Specs for Ajit's Projects
  */
 const PROJECT_SNIPPETS = {
   inventory: {
-    stack: `PROJECT 01 // INVENTORY MANAGEMENT SYSTEM
-TECH STACK  : Java, JDBC, MySQL, REST APIs, OOP
+    stack: `Inventory Management System
+Tech Stack: Java, JDBC, MySQL, REST APIs, OOP
 
-DATABASE & TRANSACTIONS
-> Schema        : 3NF normalized schema (7 tables)
-> JDBC Layer    : CRUD operations using PreparedStatement
-> Optimization  : ~60% faster key queries via column indexes
-> Concurrency   : Transaction handling (commit / rollback)
-                  preventing stock inconsistency on orders`,
-    flow: `REST APIS & ANALYTICS (INVENTORY SYSTEM)
-> Endpoints     : REST API endpoints for products & orders
-> Validation    : Request / response flows tested via Postman
-> Alerts        : Automated low-stock alerts
-> Reporting     : Sales reports built with GROUP BY, JOINs,
-                  and SQL aggregate queries`,
-    schema: `3NF NORMALIZED ARCHITECTURE (7 TABLES)
-+------------------+      +------------------+
-|    categories    |----->|     products     |
-+------------------+      +------------------+
-                                |
-        +-----------------------+-----------------------+
-        v                       v                       v
-+---------------+      +-----------------+     +------------------+
-|  stock_alerts |      |   order_items   |<----|      orders      |
-+---------------+      +-----------------+     +------------------+
-                                                        |
-                       +-----------------+              v
-                       |    suppliers    |<----+  +------------+
-                       +-----------------+        | customers  |
-                                                  +------------+
-* All 7 tables normalized to 3NF with foreign keys & indexes`
+Database & Transactions:
+- 3NF normalized schema across 7 tables
+- CRUD operations using PreparedStatement
+- ~60% faster key queries via column indexes
+- Transaction handling (commit / rollback) for concurrent orders`,
+    flow: `REST APIs & Reporting:
+- REST API endpoints for products and orders
+- Request/response flows tested using Postman
+- Low-stock alerts
+- Sales reports using GROUP BY, JOINs, and aggregate queries`
   },
   library: {
-    stack: `PROJECT 02 // LIBRARY MANAGEMENT SYSTEM
-TECH STACK  : Java, JDBC, MySQL, REST APIs, OOP
+    stack: `Library Management System
+Tech Stack: Java, JDBC, MySQL, REST APIs, OOP
 
-DATABASE & INTEGRITY
-> Schema        : 3NF normalized schema (6 tables)
-> Constraints   : Foreign keys across all 6 tables to
-                  prevent orphan records
-> Search Index  : Indexed title & author columns for fast lookup
-> Fine Logic    : Issue/return workflows with automated DATEDIFF
-                  fine calculation + transaction handling`,
-    flow: `REST APIS & REPORTS (LIBRARY SYSTEM)
-> Endpoints     : REST endpoints for book search & issue ops
-> Validation    : JSON responses validated with Postman
-> Analytics     : Reports for most-issued books & defaulters
-                  generated using JOINs and GROUP BY`,
-    schema: `3NF FOREIGN-KEY ARCHITECTURE (6 TABLES)
-+---------------+      +---------------+      +---------------+
-|    authors    |----->|     books     |<-----|  categories   |
-+---------------+      +---------------+      +---------------+
-                               |
-                               v (FK: no orphan records)
-+---------------+      +---------------+      +---------------+
-|    members    |----->|     loans     |----->|     fines     |
-+---------------+      +---------------+      +---------------+
-* Indexed title/author + DATEDIFF() fine calc inside transactions`
+Database & Integrity:
+- 3NF schema across 6 tables linked by foreign keys
+- Referential integrity across all 6 tables (prevents orphan records)
+- Indexed title and author columns for fast search
+- Issue/return workflows with DATEDIFF fine calculation & transactions`,
+    flow: `REST APIs & Reports:
+- REST endpoints for book search and issue operations
+- JSON responses validated with Postman
+- Most-issued books and defaulters reports using JOINs & GROUP BY`
   }
 };
 
 /**
- * Studio-Grade Rounded 3D Building Blocks Scene (Three.js + Canvas2D Fallback)
- * - Scroll-reactive cluster rotation & lift synced with page scroll
+ * Rounded 3D Building Blocks Scene (Three.js + Canvas2D Fallback)
  */
 function initHero3DScene() {
   const wrap = document.getElementById('hero3dWrap');
@@ -84,7 +52,7 @@ function initHero3DScene() {
       label: 'MYSQL',
       sub: '3NF • INDEX',
       sideLabel: '3NF',
-      topLabel: 'DB-01',
+      topLabel: 'DB',
       size: [1.34, 0.84, 1.20],
       radius: 0.16,
       color: 0xffffff,
@@ -102,12 +70,12 @@ function initHero3DScene() {
       label: 'JAVA',
       sub: 'CORE • OOP',
       sideLabel: 'JVM',
-      topLabel: 'JV-02',
+      topLabel: 'OOP',
       size: [1.26, 0.90, 1.18],
       radius: 0.17,
       color: 0x0b0c0e,
       textColor: '#ffffff',
-      accentColor: '#d1ffca',
+      accentColor: '#c6fabd',
       roughness: 0.40,
       metalness: 0.22,
       stackedPos: [0.64, -0.78, -0.08],
@@ -119,8 +87,8 @@ function initHero3DScene() {
     {
       label: 'JDBC',
       sub: 'ACID • TXN',
-      sideLabel: 'DAO',
-      topLabel: 'TX-03',
+      sideLabel: 'SQL',
+      topLabel: 'TXN',
       size: [1.28, 0.78, 1.08],
       radius: 0.15,
       color: 0xb8895a,
@@ -138,7 +106,7 @@ function initHero3DScene() {
       label: 'REST',
       sub: 'API • JSON',
       sideLabel: 'HTTP',
-      topLabel: 'EP-04',
+      topLabel: 'API',
       size: [1.00, 0.78, 0.98],
       radius: 0.16,
       color: 0x9be894,
@@ -154,14 +122,14 @@ function initHero3DScene() {
     },
     {
       label: 'DSA',
-      sub: 'ALGO • O(N)',
+      sub: 'ALGO',
       sideLabel: 'OOP',
-      topLabel: 'CS-05',
+      topLabel: 'CS',
       size: [1.04, 0.72, 1.00],
       radius: 0.15,
       color: 0x24262b,
       textColor: '#ffffff',
-      accentColor: '#fff100',
+      accentColor: '#f7e800',
       roughness: 0.34,
       metalness: 0.48,
       stackedPos: [-0.08, 0.80, 0.02],
@@ -204,7 +172,7 @@ function initHero3DScene() {
     resize2D();
     window.addEventListener('resize', resize2D);
 
-    const colors2D = ['#f7f6f2', '#16171a', '#d6bfa4', '#c2f5ba', '#32353b', '#f4e416'];
+    const colors2D = ['#ffffff', '#0b0c0e', '#b8895a', '#9be894', '#24262b', '#f2dc00'];
     const labels2D = ['MYSQL', 'JAVA', 'JDBC', 'REST', 'DSA', 'SQL'];
 
     function drawRoundedBox(x, y, w, h, r, fill, text, textCol) {
@@ -261,7 +229,7 @@ function initHero3DScene() {
       explodeBtn.addEventListener('click', () => {
         isExploded = !isExploded;
         explodeBtn.setAttribute('aria-pressed', String(isExploded));
-        explodeBtn.textContent = isExploded ? '⊟ STACK' : '⊞ EXPLODE';
+        explodeBtn.textContent = isExploded ? 'Stack' : 'Explode';
       });
     }
     if (replayBtn) {
@@ -283,7 +251,7 @@ function initHero3DScene() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -310,11 +278,11 @@ function initHero3DScene() {
   keyLight.shadow.bias = -0.0005;
   scene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight(0xe6f2ff, 0.55);
+  const fillLight = new THREE.DirectionalLight(0xe6f2ff, 0.52);
   fillLight.position.set(-5.0, 2.5, 3.0);
   scene.add(fillLight);
 
-  const rimLight = new THREE.DirectionalLight(0xffffff, 0.65);
+  const rimLight = new THREE.DirectionalLight(0xffffff, 0.62);
   rimLight.position.set(-2.0, 4.0, -5.0);
   scene.add(rimLight);
 
@@ -514,7 +482,7 @@ function initHero3DScene() {
     explodeBtn.addEventListener('click', () => {
       isExploded = !isExploded;
       explodeBtn.setAttribute('aria-pressed', String(isExploded));
-      explodeBtn.textContent = isExploded ? '⊟ STACK' : '⊞ EXPLODE';
+      explodeBtn.textContent = isExploded ? 'Stack' : 'Explode';
     });
   }
 
@@ -533,7 +501,6 @@ function initHero3DScene() {
     const elapsedSec = (now - buildStartTime) / 1000;
     const totalSec = now / 1000;
 
-    // Subtle scroll-linked 3D reaction as the user scrolls past the Hero
     const scrollNorm = prefersReducedMotion ? 0 : Math.min(1, window.scrollY / 650);
     const scrollSpread = scrollNorm * 0.32;
     const targetExplode = isExploded ? 1 : scrollSpread;
@@ -589,37 +556,7 @@ function initHero3DScene() {
 document.addEventListener('DOMContentLoaded', () => {
   initHero3DScene();
 
-  // Top Scroll Progress Bar
-  const scrollProgress = document.getElementById('scrollProgress');
-  function updateScrollProgress() {
-    if (!scrollProgress) return;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-    scrollProgress.style.transform = `scaleX(${ratio})`;
-  }
-  updateScrollProgress();
-  window.addEventListener('scroll', updateScrollProgress, { passive: true });
-
-  // Animated Metric Counter on Hero Load
-  const counterEl = document.querySelector('[data-count-target]');
-  if (counterEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const target = Number(counterEl.dataset.countTarget);
-    const prefix = counterEl.dataset.countPrefix || '';
-    const suffix = counterEl.dataset.countSuffix || '';
-    const start = performance.now();
-    const duration = 900;
-
-    function stepCounter(now) {
-      const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      const val = Math.round(eased * target);
-      counterEl.textContent = `${prefix}${val}${suffix}`;
-      if (p < 1) requestAnimationFrame(stepCounter);
-    }
-    requestAnimationFrame(stepCounter);
-  }
-
-  // Dev-Type Project Consoles (Stack / API & Reports tabs + Copy Snippet)
+  // Project Consoles (Stack & DB / API & Reports tabs)
   document.querySelectorAll('.dev-console').forEach((consoleEl) => {
     const projKey = consoleEl.dataset.project;
     const codeTarget = consoleEl.querySelector('.dev-code-target');
@@ -658,13 +595,13 @@ document.addEventListener('DOMContentLoaded', () => {
           document.execCommand('copy');
           temp.remove();
         }
-        copyBtn.textContent = 'COPIED ✓';
-        setTimeout(() => { copyBtn.textContent = 'COPY'; }, 1600);
+        copyBtn.textContent = 'Copied';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1600);
       });
     }
   });
 
-  // Scroll-In AND Scroll-Out Observer (animates cleanly both entering and leaving viewport)
+  // Scroll-In and Scroll-Out Animations
   const revealBlocks = document.querySelectorAll('.reveal-block');
   if ('IntersectionObserver' in window) {
     const revealObs = new IntersectionObserver(
@@ -720,7 +657,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (sourceBtn === copyHeroBtn) {
       const original = copyHeroBtn.textContent;
-      copyHeroBtn.textContent = 'Copied! ✓';
+      copyHeroBtn.textContent = 'Copied!';
       setTimeout(() => {
         copyHeroBtn.textContent = original;
       }, 1800);
@@ -753,7 +690,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const brief = document.getElementById('senderBrief').value.trim();
 
       if (!name || !email || !email.includes('@') || !brief) {
-        formStatus.textContent = 'ERROR // PLEASE COMPLETE ALL FIELDS WITH A VALID EMAIL.';
+        formStatus.textContent = 'Please fill in your name, a valid email, and a message.';
         return;
       }
 
@@ -761,7 +698,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const body = encodeURIComponent(`Name: ${name}\nReply-To: ${email}\n\nMessage:\n${brief}`);
       window.location.href = `mailto:ajitrathod0805@gmail.com?subject=${subject}&body=${body}`;
 
-      formStatus.textContent = `OPENING YOUR EMAIL CLIENT TO SEND TO AJITRATHOD0805@GMAIL.COM...`;
+      formStatus.textContent = 'Opening your email app to send to ajitrathod0805@gmail.com...';
       contactForm.reset();
     });
   }
@@ -806,23 +743,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   sections.forEach((sec) => navObserver.observe(sec));
 
-  // Live Local IST Clock in Footer
-  const localClock = document.getElementById('localClock');
-  function updateClock() {
-    if (!localClock) return;
-    const now = new Date();
-    const formatted = now.toLocaleTimeString('en-IN', {
-      timeZone: 'Asia/Kolkata',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false
-    });
-    localClock.textContent = `IST ${formatted}`;
-  }
-  updateClock();
-  setInterval(updateClock, 30000);
-
-  // Fullscreen Resume PDF Viewer Modal (Opens only when requested)
+  // Fullscreen Resume PDF Viewer Modal
   const openResumeBtn = document.getElementById('openResumeFullscreenBtn');
   const closeResumeBtn = document.getElementById('closeResumeFullscreenBtn');
   const resumeModal = document.getElementById('resumeFullscreenModal');
@@ -855,7 +776,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') closeResumeFullscreen();
   });
 
-  // Light / Dark Editorial Theme Toggle (Persisted in localStorage)
+  // Light / Dark Grid Theme Toggle
   const themeBtn = document.getElementById('themeToggleBtn');
   const themeLabel = themeBtn ? themeBtn.querySelector('.theme-label') : null;
   const rootEl = document.documentElement;
@@ -868,12 +789,12 @@ document.addEventListener('DOMContentLoaded', () => {
       rootEl.removeAttribute('data-theme');
     }
     if (themeLabel) {
-      themeLabel.textContent = isDark ? 'LIGHT' : 'DARK';
+      themeLabel.textContent = isDark ? 'Light' : 'Dark';
     }
     try {
       localStorage.setItem('portfolio-theme', theme);
     } catch {
-      // ignore storage restrictions
+      // ignore storage errors
     }
   }
 
