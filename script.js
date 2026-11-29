@@ -1,0 +1,831 @@
+'use strict';
+
+/**
+ * Strictly Resume-Verified Implementation Specs for Ajit's Projects
+ */
+const PROJECT_SNIPPETS = {
+  inventory: {
+    stack: `PROJECT 01 // INVENTORY MANAGEMENT SYSTEM
+TECH STACK  : Java, JDBC, MySQL, REST APIs, OOP
+
+DATABASE & TRANSACTIONS
+> Schema        : 3NF normalized schema (7 tables)
+> JDBC Layer    : CRUD operations using PreparedStatement
+> Optimization  : ~60% faster key queries via column indexes
+> Concurrency   : Transaction handling (commit / rollback)
+                  preventing stock inconsistency on orders`,
+    flow: `REST APIS & ANALYTICS (INVENTORY SYSTEM)
+> Endpoints     : REST API endpoints for products & orders
+> Validation    : Request / response flows tested via Postman
+> Alerts        : Automated low-stock alerts
+> Reporting     : Sales reports built with GROUP BY, JOINs,
+                  and SQL aggregate queries`
+  },
+  library: {
+    stack: `PROJECT 02 // LIBRARY MANAGEMENT SYSTEM
+TECH STACK  : Java, JDBC, MySQL, REST APIs, OOP
+
+DATABASE & INTEGRITY
+> Schema        : 3NF normalized schema (6 tables)
+> Constraints   : Foreign keys across all 6 tables to
+                  prevent orphan records
+> Search Index  : Indexed title & author columns for fast lookup
+> Fine Logic    : Issue/return workflows with automated DATEDIFF
+                  fine calculation + transaction handling`,
+    flow: `REST APIS & REPORTS (LIBRARY SYSTEM)
+> Endpoints     : REST endpoints for book search & issue ops
+> Validation    : JSON responses validated with Postman
+> Analytics     : Reports for most-issued books & defaulters
+                  generated using JOINs and GROUP BY`
+  }
+};
+
+/**
+ * Studio-Grade Rounded 3D Building Blocks Scene (Three.js + Canvas2D Fallback)
+ * - Scroll-reactive cluster rotation & lift synced with page scroll
+ */
+function initHero3DScene() {
+  const wrap = document.getElementById('hero3dWrap');
+  const canvas = document.getElementById('hero3dCanvas');
+  const replayBtn = document.getElementById('replayBuildBtn');
+  const explodeBtn = document.getElementById('toggleExplodeBtn');
+  if (!wrap || !canvas) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const BLOCK_SPECS = [
+    {
+      label: 'MYSQL',
+      sub: '3NF • INDEX',
+      sideLabel: '3NF',
+      topLabel: 'DB-01',
+      size: [1.34, 0.84, 1.20],
+      radius: 0.16,
+      color: 0xffffff,
+      textColor: '#111111',
+      accentColor: '#111111',
+      roughness: 0.48,
+      metalness: 0.04,
+      stackedPos: [-0.68, -0.80, 0.10],
+      explodedPos: [-0.94, -0.92, 0.36],
+      dropHeight: 1.25,
+      baseRot: [0.02, 0.14, 0.0],
+      delay: 0.0
+    },
+    {
+      label: 'JAVA',
+      sub: 'CORE • OOP',
+      sideLabel: 'JVM',
+      topLabel: 'JV-02',
+      size: [1.26, 0.90, 1.18],
+      radius: 0.17,
+      color: 0x0b0c0e,
+      textColor: '#ffffff',
+      accentColor: '#d1ffca',
+      roughness: 0.40,
+      metalness: 0.22,
+      stackedPos: [0.64, -0.78, -0.08],
+      explodedPos: [0.94, -0.88, -0.26],
+      dropHeight: 1.32,
+      baseRot: [-0.02, -0.18, 0.0],
+      delay: 0.14
+    },
+    {
+      label: 'JDBC',
+      sub: 'ACID • TXN',
+      sideLabel: 'DAO',
+      topLabel: 'TX-03',
+      size: [1.28, 0.78, 1.08],
+      radius: 0.15,
+      color: 0xb8895a,
+      textColor: '#111111',
+      accentColor: '#111111',
+      roughness: 0.52,
+      metalness: 0.05,
+      stackedPos: [-0.36, 0.02, 0.16],
+      explodedPos: [-0.78, 0.12, 0.44],
+      dropHeight: 1.38,
+      baseRot: [0.01, 0.10, 0.0],
+      delay: 0.28
+    },
+    {
+      label: 'REST',
+      sub: 'API • JSON',
+      sideLabel: 'HTTP',
+      topLabel: 'EP-04',
+      size: [1.00, 0.78, 0.98],
+      radius: 0.16,
+      color: 0x9be894,
+      textColor: '#111111',
+      accentColor: '#111111',
+      roughness: 0.40,
+      metalness: 0.06,
+      stackedPos: [0.72, 0.04, -0.02],
+      explodedPos: [0.98, 0.16, 0.24],
+      dropHeight: 1.44,
+      baseRot: [-0.02, -0.14, 0.0],
+      delay: 0.42
+    },
+    {
+      label: 'DSA',
+      sub: 'ALGO • O(N)',
+      sideLabel: 'OOP',
+      topLabel: 'CS-05',
+      size: [1.04, 0.72, 1.00],
+      radius: 0.15,
+      color: 0x24262b,
+      textColor: '#ffffff',
+      accentColor: '#fff100',
+      roughness: 0.34,
+      metalness: 0.48,
+      stackedPos: [-0.08, 0.80, 0.02],
+      explodedPos: [-0.34, 1.02, -0.20],
+      dropHeight: 1.48,
+      baseRot: [0.02, 0.16, 0.0],
+      delay: 0.56
+    },
+    {
+      label: 'SQL',
+      sub: 'INDEX',
+      sideLabel: 'KEY',
+      topLabel: 'IDX',
+      size: [0.76, 0.68, 0.74],
+      radius: 0.14,
+      color: 0xf2dc00,
+      textColor: '#111111',
+      accentColor: '#111111',
+      roughness: 0.28,
+      metalness: 0.20,
+      stackedPos: [0.70, 0.78, 0.20],
+      explodedPos: [0.96, 1.02, 0.46],
+      dropHeight: 1.52,
+      baseRot: [-0.03, -0.22, 0.0],
+      delay: 0.70
+    }
+  ];
+
+  if (typeof window.THREE === 'undefined') {
+    const ctx = canvas.getContext('2d');
+    let t = 0;
+    let isExploded = false;
+
+    const resize2D = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = wrap.clientWidth * dpr;
+      canvas.height = wrap.clientHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize2D();
+    window.addEventListener('resize', resize2D);
+
+    const colors2D = ['#f7f6f2', '#16171a', '#d6bfa4', '#c2f5ba', '#32353b', '#f4e416'];
+    const labels2D = ['MYSQL', 'JAVA', 'JDBC', 'REST', 'DSA', 'SQL'];
+
+    function drawRoundedBox(x, y, w, h, r, fill, text, textCol) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.fillStyle = textCol;
+      ctx.font = '600 13px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, x + w / 2, y + h / 2);
+    }
+
+    function render2D() {
+      const w = wrap.clientWidth;
+      const h = wrap.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      t += 0.015;
+      const cx = w / 2;
+      const cy = h / 2;
+      const spread = isExploded ? 1.4 : 1;
+
+      const offsets = [
+        [-64 * spread, 62 * spread],
+        [56 * spread, 58 * spread],
+        [-36 * spread, -6 * spread],
+        [66 * spread, -8 * spread],
+        [-10 * spread, -72 * spread],
+        [62 * spread, -74 * spread]
+      ];
+
+      offsets.forEach(([ox, oy], i) => {
+        const bob = prefersReducedMotion ? 0 : Math.sin(t + i * 1.1) * 6;
+        const bw = i === 5 ? 74 : 104;
+        const bh = i === 5 ? 68 : 74;
+        const tc = i === 1 || i === 4 ? '#ffffff' : '#111111';
+        drawRoundedBox(cx + ox - bw / 2, cy + oy + bob - bh / 2, bw, bh, 18, colors2D[i], labels2D[i], tc);
+      });
+
+      requestAnimationFrame(render2D);
+    }
+
+    if (explodeBtn) {
+      explodeBtn.addEventListener('click', () => {
+        isExploded = !isExploded;
+        explodeBtn.setAttribute('aria-pressed', String(isExploded));
+        explodeBtn.textContent = isExploded ? '⊟ STACK' : '⊞ EXPLODE';
+      });
+    }
+    if (replayBtn) {
+      replayBtn.addEventListener('click', () => { t = 0; });
+    }
+
+    render2D();
+    return;
+  }
+
+  const THREE = window.THREE;
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    alpha: true,
+    powerPreference: 'high-performance'
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+  camera.position.set(0.0, 0.72, 7.35);
+  camera.lookAt(0.0, 0.02, 0);
+
+  const hemiLight = new THREE.HemisphereLight(0xffffff, 0xb8b5ae, 0.68);
+  scene.add(hemiLight);
+
+  const keyLight = new THREE.DirectionalLight(0xfffaf0, 1.05);
+  keyLight.position.set(4.5, 6.5, 5.5);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.width = 1024;
+  keyLight.shadow.mapSize.height = 1024;
+  keyLight.shadow.camera.near = 1;
+  keyLight.shadow.camera.far = 20;
+  const d = 3.6;
+  keyLight.shadow.camera.left = -d;
+  keyLight.shadow.camera.right = d;
+  keyLight.shadow.camera.top = d;
+  keyLight.shadow.camera.bottom = -d;
+  keyLight.shadow.bias = -0.0005;
+  scene.add(keyLight);
+
+  const fillLight = new THREE.DirectionalLight(0xe6f2ff, 0.55);
+  fillLight.position.set(-5.0, 2.5, 3.0);
+  scene.add(fillLight);
+
+  const rimLight = new THREE.DirectionalLight(0xffffff, 0.65);
+  rimLight.position.set(-2.0, 4.0, -5.0);
+  scene.add(rimLight);
+
+  const shadowPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(16, 16),
+    new THREE.ShadowMaterial({ opacity: 0.085 })
+  );
+  shadowPlane.rotation.x = -Math.PI / 2;
+  shadowPlane.position.y = -1.78;
+  shadowPlane.receiveShadow = true;
+  scene.add(shadowPlane);
+
+  function createRoundedBlockGeometry(width, height, depth, radius) {
+    const r = Math.min(radius, width * 0.24, height * 0.24, depth * 0.24);
+    const w = width - r * 2;
+    const h = height - r * 2;
+    const x = -w / 2;
+    const y = -h / 2;
+
+    const shape = new THREE.Shape();
+    shape.moveTo(x + r, y);
+    shape.lineTo(x + w - r, y);
+    shape.quadraticCurveTo(x + w, y, x + w, y + r);
+    shape.lineTo(x + w, y + h - r);
+    shape.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    shape.lineTo(x + r, y + h);
+    shape.quadraticCurveTo(x, y + h, x, y + h - r);
+    shape.lineTo(x, y + r);
+    shape.quadraticCurveTo(x, y, x + r, y);
+
+    const geom = new THREE.ExtrudeGeometry(shape, {
+      depth: depth - r * 2,
+      bevelEnabled: true,
+      bevelSegments: 7,
+      steps: 1,
+      bevelSize: r,
+      bevelThickness: r,
+      curveSegments: 12
+    });
+    geom.center();
+    geom.computeVertexNormals();
+    return geom;
+  }
+
+  function createFaceDecalTexture(label, sub, textColor, accentColor, compact = false) {
+    const texCanvas = document.createElement('canvas');
+    texCanvas.width = 512;
+    texCanvas.height = 360;
+    const c = texCanvas.getContext('2d');
+    c.clearRect(0, 0, texCanvas.width, texCanvas.height);
+
+    if (compact) {
+      c.fillStyle = textColor;
+      c.globalAlpha = 0.78;
+      c.font = '700 84px "JetBrains Mono", monospace';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(label, 256, 180);
+    } else {
+      c.fillStyle = accentColor;
+      c.beginPath();
+      c.arc(54, 60, 10, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = textColor;
+      c.font = '700 104px "JetBrains Mono", monospace';
+      c.textAlign = 'left';
+      c.textBaseline = 'middle';
+      c.fillText(label, 48, 178);
+
+      c.globalAlpha = 0.72;
+      c.font = '500 34px "JetBrains Mono", monospace';
+      c.fillText(sub, 52, 278);
+    }
+
+    const texture = new THREE.CanvasTexture(texCanvas);
+    texture.encoding = THREE.sRGBEncoding;
+    texture.anisotropy = 4;
+    return texture;
+  }
+
+  const cluster = new THREE.Group();
+  cluster.position.set(0.0, 0.0, 0);
+  scene.add(cluster);
+
+  const blocks = [];
+
+  BLOCK_SPECS.forEach((spec, idx) => {
+    const group = new THREE.Group();
+
+    const geom = createRoundedBlockGeometry(spec.size[0], spec.size[1], spec.size[2], spec.radius);
+    const mat = new THREE.MeshStandardMaterial({
+      color: spec.color,
+      roughness: spec.roughness,
+      metalness: spec.metalness,
+      transparent: true,
+      opacity: 0
+    });
+    const mesh = new THREE.Mesh(geom, mat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    group.add(mesh);
+
+    const frontTex = createFaceDecalTexture(spec.label, spec.sub, spec.textColor, spec.accentColor, false);
+    const sideTex = createFaceDecalTexture(spec.sideLabel, '', spec.textColor, spec.accentColor, true);
+    const topTex = createFaceDecalTexture(spec.topLabel, '', spec.textColor, spec.accentColor, true);
+
+    const makePlate = (tex, w, h, pos, rot) => {
+      const pMat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0 });
+      const plate = new THREE.Mesh(new THREE.PlaneGeometry(w, h), pMat);
+      plate.position.set(pos[0], pos[1], pos[2]);
+      plate.rotation.set(rot[0], rot[1], rot[2]);
+      group.add(plate);
+      return pMat;
+    };
+
+    const plateMats = [
+      makePlate(frontTex, spec.size[0] * 0.78, spec.size[1] * 0.72, [0, 0, spec.size[2] / 2 + 0.004], [0, 0, 0]),
+      makePlate(frontTex, spec.size[0] * 0.78, spec.size[1] * 0.72, [0, 0, -spec.size[2] / 2 - 0.004], [0, Math.PI, 0]),
+      makePlate(sideTex, spec.size[2] * 0.70, spec.size[1] * 0.64, [spec.size[0] / 2 + 0.004, 0, 0], [0, Math.PI / 2, 0]),
+      makePlate(sideTex, spec.size[2] * 0.70, spec.size[1] * 0.64, [-spec.size[0] / 2 - 0.004, 0, 0], [0, -Math.PI / 2, 0]),
+      makePlate(topTex, spec.size[0] * 0.68, spec.size[2] * 0.60, [0, spec.size[1] / 2 + 0.004, 0], [-Math.PI / 2, 0, 0])
+    ];
+
+    cluster.add(group);
+    blocks.push({
+      group,
+      mat,
+      plateMats,
+      spec,
+      phase: idx * 1.15
+    });
+  });
+
+  function handleResize() {
+    const width = wrap.clientWidth;
+    const height = wrap.clientHeight;
+    if (!width || !height) return;
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height, false);
+  }
+  handleResize();
+  window.addEventListener('resize', handleResize);
+
+  let buildStartTime = performance.now();
+  let isExploded = false;
+  let explodeProgress = 0;
+
+  let targetRotY = -0.22;
+  let targetRotX = 0.08;
+  let currentRotY = -0.22;
+  let currentRotX = 0.08;
+  let isDragging = false;
+  let prevPointer = { x: 0, y: 0 };
+
+  wrap.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    prevPointer = { x: e.clientX, y: e.clientY };
+  });
+
+  window.addEventListener('pointerup', () => {
+    isDragging = false;
+  });
+
+  wrap.addEventListener('pointermove', (e) => {
+    if (isDragging) {
+      const dx = e.clientX - prevPointer.x;
+      const dy = e.clientY - prevPointer.y;
+      targetRotY += dx * 0.008;
+      targetRotX = Math.max(-0.48, Math.min(0.48, targetRotX + dy * 0.006));
+      prevPointer = { x: e.clientX, y: e.clientY };
+      return;
+    }
+
+    const rect = wrap.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    targetRotY = -0.22 + nx * 0.36;
+    targetRotX = 0.08 + ny * 0.22;
+  });
+
+  wrap.addEventListener('pointerleave', () => {
+    if (!isDragging) {
+      targetRotY = -0.22;
+      targetRotX = 0.08;
+    }
+  });
+
+  if (replayBtn) {
+    replayBtn.addEventListener('click', () => {
+      buildStartTime = performance.now();
+    });
+  }
+
+  if (explodeBtn) {
+    explodeBtn.addEventListener('click', () => {
+      isExploded = !isExploded;
+      explodeBtn.setAttribute('aria-pressed', String(isExploded));
+      explodeBtn.textContent = isExploded ? '⊟ STACK' : '⊞ EXPLODE';
+    });
+  }
+
+  function easeBlockDrop(t) {
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    if (t < 0.78) {
+      const k = t / 0.78;
+      return k * k * k;
+    }
+    const s = (t - 0.78) / 0.22;
+    return 1 - Math.sin(s * Math.PI) * 0.04;
+  }
+
+  function animate(now) {
+    const elapsedSec = (now - buildStartTime) / 1000;
+    const totalSec = now / 1000;
+
+    // Subtle scroll-linked 3D reaction as the user scrolls past the Hero
+    const scrollNorm = prefersReducedMotion ? 0 : Math.min(1, window.scrollY / 650);
+    const scrollSpread = scrollNorm * 0.32;
+    const targetExplode = isExploded ? 1 : scrollSpread;
+    explodeProgress += (targetExplode - explodeProgress) * 0.075;
+
+    const idleSwayY = prefersReducedMotion ? 0 : Math.sin(totalSec * 0.4) * 0.09;
+    const scrollRotY = scrollNorm * 0.48;
+    currentRotY += (targetRotY + idleSwayY + scrollRotY - currentRotY) * 0.07;
+    currentRotX += (targetRotX - scrollNorm * 0.14 - currentRotX) * 0.07;
+    cluster.rotation.y = currentRotY;
+    cluster.rotation.x = currentRotX;
+    cluster.position.y = scrollNorm * 0.18;
+
+    blocks.forEach(({ group, mat, plateMats, spec, phase }) => {
+      const dropDuration = 0.62;
+      const localT = prefersReducedMotion
+        ? 1
+        : Math.max(0, Math.min(1, (elapsedSec - spec.delay) / dropDuration));
+      const dropProgress = easeBlockDrop(localT);
+
+      const tx = THREE.MathUtils.lerp(spec.stackedPos[0], spec.explodedPos[0], explodeProgress);
+      const ty = THREE.MathUtils.lerp(spec.stackedPos[1], spec.explodedPos[1], explodeProgress);
+      const tz = THREE.MathUtils.lerp(spec.stackedPos[2], spec.explodedPos[2], explodeProgress);
+
+      const py = ty + (1 - dropProgress) * spec.dropHeight;
+
+      const settleWeight = localT >= 0.9 ? Math.min(1, (localT - 0.9) / 0.1) : 0;
+      const floatY = prefersReducedMotion ? 0 : Math.sin(totalSec * 0.9 + phase) * 0.04 * settleWeight;
+      const floatX = prefersReducedMotion ? 0 : Math.cos(totalSec * 0.7 + phase) * 0.016 * settleWeight;
+      const rotFloatX = prefersReducedMotion ? 0 : Math.sin(totalSec * 0.65 + phase) * 0.032 * settleWeight;
+      const rotFloatY = prefersReducedMotion ? 0 : Math.cos(totalSec * 0.55 + phase) * 0.044 * settleWeight;
+
+      group.position.set(tx + floatX, py + floatY, tz);
+      group.rotation.set(
+        spec.baseRot[0] + rotFloatX,
+        spec.baseRot[1] + rotFloatY,
+        spec.baseRot[2]
+      );
+
+      const alpha = localT <= 0 ? 0 : Math.min(1, localT / 0.35);
+      mat.opacity = alpha;
+      mat.transparent = alpha < 0.99;
+      plateMats.forEach((pm) => { pm.opacity = alpha; });
+    });
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initHero3DScene();
+
+  // Top Scroll Progress Bar
+  const scrollProgress = document.getElementById('scrollProgress');
+  function updateScrollProgress() {
+    if (!scrollProgress) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    scrollProgress.style.transform = `scaleX(${ratio})`;
+  }
+  updateScrollProgress();
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+  // Animated Metric Counter on Hero Load
+  const counterEl = document.querySelector('[data-count-target]');
+  if (counterEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const target = Number(counterEl.dataset.countTarget);
+    const prefix = counterEl.dataset.countPrefix || '';
+    const suffix = counterEl.dataset.countSuffix || '';
+    const start = performance.now();
+    const duration = 900;
+
+    function stepCounter(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = Math.round(eased * target);
+      counterEl.textContent = `${prefix}${val}${suffix}`;
+      if (p < 1) requestAnimationFrame(stepCounter);
+    }
+    requestAnimationFrame(stepCounter);
+  }
+
+  // Dev-Type Project Consoles (Stack / API & Reports tabs + Copy Snippet)
+  document.querySelectorAll('.dev-console').forEach((consoleEl) => {
+    const projKey = consoleEl.dataset.project;
+    const codeTarget = consoleEl.querySelector('.dev-code-target');
+    const tabs = consoleEl.querySelectorAll('.dev-tab');
+    const copyBtn = consoleEl.querySelector('.copy-code-btn');
+    let currentTab = 'stack';
+
+    const setTab = (tabKey) => {
+      currentTab = tabKey;
+      if (codeTarget && PROJECT_SNIPPETS[projKey] && PROJECT_SNIPPETS[projKey][tabKey]) {
+        codeTarget.textContent = PROJECT_SNIPPETS[projKey][tabKey];
+      }
+      tabs.forEach((t) => {
+        const active = t.dataset.consoleTab === tabKey;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+    };
+
+    setTab('stack');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => setTab(tab.dataset.consoleTab));
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const text = PROJECT_SNIPPETS[projKey]?.[currentTab] || '';
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          temp.remove();
+        }
+        copyBtn.textContent = 'COPIED ✓';
+        setTimeout(() => { copyBtn.textContent = 'COPY'; }, 1600);
+      });
+    }
+  });
+
+  // Scroll-In AND Scroll-Out Observer (animates cleanly both entering and leaving viewport)
+  const revealBlocks = document.querySelectorAll('.reveal-block');
+  if ('IntersectionObserver' in window) {
+    const revealObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('is-visible', entry.isIntersecting);
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '-4% 0px -6% 0px'
+      }
+    );
+    revealBlocks.forEach((el) => revealObs.observe(el));
+  } else {
+    revealBlocks.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // Education Tabs Switcher
+  const eduTabs = document.querySelectorAll('.edu-tab');
+  const eduPanels = document.querySelectorAll('.edu-panel');
+
+  eduTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.eduTab;
+      eduTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      eduPanels.forEach((panel) => {
+        panel.hidden = panel.dataset.eduPanel !== target;
+      });
+    });
+  });
+
+  // One-click Email Copy
+  const copyHeroBtn = document.getElementById('copyEmailHeroBtn');
+  const copyFooterBtn = document.getElementById('copyEmailFooterBtn');
+  const copyToast = document.getElementById('copyToast');
+
+  async function copyEmail(email, sourceBtn) {
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      const temp = document.createElement('textarea');
+      temp.value = email;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      temp.remove();
+    }
+
+    if (sourceBtn === copyHeroBtn) {
+      const original = copyHeroBtn.textContent;
+      copyHeroBtn.textContent = 'Copied! ✓';
+      setTimeout(() => {
+        copyHeroBtn.textContent = original;
+      }, 1800);
+    }
+
+    if (copyToast) {
+      copyToast.classList.add('is-visible');
+      setTimeout(() => {
+        copyToast.classList.remove('is-visible');
+      }, 2000);
+    }
+  }
+
+  if (copyHeroBtn) {
+    copyHeroBtn.addEventListener('click', () => copyEmail(copyHeroBtn.dataset.email, copyHeroBtn));
+  }
+  if (copyFooterBtn) {
+    copyFooterBtn.addEventListener('click', () => copyEmail(copyFooterBtn.dataset.email, copyFooterBtn));
+  }
+
+  // Working Mailto Contact Form Handler
+  const contactForm = document.getElementById('contactForm');
+  const formStatus = document.getElementById('formStatus');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const brief = document.getElementById('senderBrief').value.trim();
+
+      if (!name || !email || !email.includes('@') || !brief) {
+        formStatus.textContent = 'ERROR // PLEASE COMPLETE ALL FIELDS WITH A VALID EMAIL.';
+        return;
+      }
+
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nReply-To: ${email}\n\nMessage:\n${brief}`);
+      window.location.href = `mailto:ajitrathod0805@gmail.com?subject=${subject}&body=${body}`;
+
+      formStatus.textContent = `OPENING YOUR EMAIL CLIENT TO SEND TO AJITRATHOD0805@GMAIL.COM...`;
+      contactForm.reset();
+    });
+  }
+
+  // Mobile Menu Drawer
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+
+  if (mobileMenuBtn && mobileNav) {
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = !mobileNav.hidden;
+      mobileNav.hidden = isOpen;
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileNav.hidden = true;
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Active Navigation Pill Highlight
+  const sections = document.querySelectorAll('main > section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const navObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const activeId = entry.target.id;
+          navLinks.forEach((link) => {
+            const match = activeId !== 'hero' && link.getAttribute('href') === `#${activeId}`;
+            link.classList.toggle('is-active', match);
+          });
+        }
+      });
+    },
+    { rootMargin: '-35% 0px -55% 0px' }
+  );
+
+  sections.forEach((sec) => navObserver.observe(sec));
+
+  // Live Local IST Clock in Footer
+  const localClock = document.getElementById('localClock');
+  function updateClock() {
+    if (!localClock) return;
+    const now = new Date();
+    const formatted = now.toLocaleTimeString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    });
+    localClock.textContent = `IST ${formatted}`;
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  // Fullscreen Resume PDF Viewer Modal (Opens only when requested)
+  const openResumeBtn = document.getElementById('openResumeFullscreenBtn');
+  const closeResumeBtn = document.getElementById('closeResumeFullscreenBtn');
+  const resumeModal = document.getElementById('resumeFullscreenModal');
+  let resumeLastFocus = null;
+
+  function openResumeFullscreen() {
+    if (!resumeModal) return;
+    resumeLastFocus = document.activeElement;
+    resumeModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (closeResumeBtn) closeResumeBtn.focus();
+  }
+
+  function closeResumeFullscreen() {
+    if (!resumeModal || resumeModal.hidden) return;
+    resumeModal.hidden = true;
+    document.body.style.overflow = '';
+    if (resumeLastFocus && typeof resumeLastFocus.focus === 'function') {
+      resumeLastFocus.focus();
+    }
+  }
+
+  if (openResumeBtn) {
+    openResumeBtn.addEventListener('click', openResumeFullscreen);
+  }
+  if (closeResumeBtn) {
+    closeResumeBtn.addEventListener('click', closeResumeFullscreen);
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeResumeFullscreen();
+  });
+});
