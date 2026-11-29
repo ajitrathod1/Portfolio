@@ -19,7 +19,23 @@ DATABASE & TRANSACTIONS
 > Validation    : Request / response flows tested via Postman
 > Alerts        : Automated low-stock alerts
 > Reporting     : Sales reports built with GROUP BY, JOINs,
-                  and SQL aggregate queries`
+                  and SQL aggregate queries`,
+    schema: `3NF NORMALIZED ARCHITECTURE (7 TABLES)
++------------------+      +------------------+
+|    categories    |----->|     products     |
++------------------+      +------------------+
+                                |
+        +-----------------------+-----------------------+
+        v                       v                       v
++---------------+      +-----------------+     +------------------+
+|  stock_alerts |      |   order_items   |<----|      orders      |
++---------------+      +-----------------+     +------------------+
+                                                        |
+                       +-----------------+              v
+                       |    suppliers    |<----+  +------------+
+                       +-----------------+        | customers  |
+                                                  +------------+
+* All 7 tables normalized to 3NF with foreign keys & indexes`
   },
   library: {
     stack: `PROJECT 02 // LIBRARY MANAGEMENT SYSTEM
@@ -36,7 +52,17 @@ DATABASE & INTEGRITY
 > Endpoints     : REST endpoints for book search & issue ops
 > Validation    : JSON responses validated with Postman
 > Analytics     : Reports for most-issued books & defaulters
-                  generated using JOINs and GROUP BY`
+                  generated using JOINs and GROUP BY`,
+    schema: `3NF FOREIGN-KEY ARCHITECTURE (6 TABLES)
++---------------+      +---------------+      +---------------+
+|    authors    |----->|     books     |<-----|  categories   |
++---------------+      +---------------+      +---------------+
+                               |
+                               v (FK: no orphan records)
++---------------+      +---------------+      +---------------+
+|    members    |----->|     loans     |----->|     fines     |
++---------------+      +---------------+      +---------------+
+* Indexed title/author + DATEDIFF() fine calc inside transactions`
   }
 };
 
@@ -828,4 +854,41 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeResumeFullscreen();
   });
+
+  // Light / Dark Editorial Theme Toggle (Persisted in localStorage)
+  const themeBtn = document.getElementById('themeToggleBtn');
+  const themeLabel = themeBtn ? themeBtn.querySelector('.theme-label') : null;
+  const rootEl = document.documentElement;
+
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    if (isDark) {
+      rootEl.setAttribute('data-theme', 'dark');
+    } else {
+      rootEl.removeAttribute('data-theme');
+    }
+    if (themeLabel) {
+      themeLabel.textContent = isDark ? 'LIGHT' : 'DARK';
+    }
+    try {
+      localStorage.setItem('portfolio-theme', theme);
+    } catch {
+      // ignore storage restrictions
+    }
+  }
+
+  let savedTheme = 'light';
+  try {
+    savedTheme = localStorage.getItem('portfolio-theme') || 'light';
+  } catch {
+    savedTheme = 'light';
+  }
+  applyTheme(savedTheme);
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+  }
 });

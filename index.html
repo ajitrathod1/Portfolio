@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AJIT RATHOD — Software Engineer (Java • SQL • Backend Systems)</title>
   <meta name="description" content="Ajit Rathod — Aspiring Software Engineer building normalized MySQL schemas, Java JDBC backend applications, and clean REST APIs." />
+  <meta property="og:title" content="AJIT RATHOD — Software Engineer (Java • SQL • Backend Systems)" />
+  <meta property="og:description" content="Java & MySQL Engineer focused on 3NF normalized schemas, index-optimized queries (~60% faster), ACID transactions, and REST APIs." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0b0d'/%3E%3Ccircle cx='50' cy='14' r='6' fill='%23f7e800'/%3E%3Ctext x='12' y='44' font-family='monospace' font-weight='700' font-size='28' fill='%23c6fabd'%3EAR%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -32,6 +37,10 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Switch color theme" title="Toggle Light / Dark Editorial Theme">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+          <span class="theme-label">DARK</span>
+        </button>
         <a href="#contact" class="btn btn-dark nav-cta">Let's Talk</a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
           <span></span>
@@ -217,12 +226,13 @@
               </div>
             </div>
 
-            <!-- Interactive Dev Console (Strictly Resume-Verified Stack & Features) -->
+            <!-- Interactive Dev Console (Strictly Resume-Verified Stack, Reports & 3NF Flow) -->
             <div class="dev-console" data-project="inventory">
               <div class="dev-console-bar">
                 <div class="dev-tabs" role="tablist" aria-label="Inventory System Implementation Details">
                   <button type="button" class="dev-tab is-active" data-console-tab="stack" role="tab" aria-selected="true">STACK &amp; DB</button>
                   <button type="button" class="dev-tab" data-console-tab="flow" role="tab" aria-selected="false">API &amp; REPORTS</button>
+                  <button type="button" class="dev-tab" data-console-tab="schema" role="tab" aria-selected="false">3NF (7 TABLES)</button>
                 </div>
                 <button type="button" class="copy-code-btn" data-copy-console="inventory">COPY</button>
               </div>
@@ -274,12 +284,13 @@
               </div>
             </div>
 
-            <!-- Interactive Dev Console (Strictly Resume-Verified Stack & Features) -->
+            <!-- Interactive Dev Console (Strictly Resume-Verified Stack, Reports & 3NF Flow) -->
             <div class="dev-console" data-project="library">
               <div class="dev-console-bar">
                 <div class="dev-tabs" role="tablist" aria-label="Library System Implementation Details">
                   <button type="button" class="dev-tab is-active" data-console-tab="stack" role="tab" aria-selected="true">STACK &amp; DB</button>
                   <button type="button" class="dev-tab" data-console-tab="flow" role="tab" aria-selected="false">API &amp; REPORTS</button>
+                  <button type="button" class="dev-tab" data-console-tab="schema" role="tab" aria-selected="false">3NF (6 TABLES)</button>
                 </div>
                 <button type="button" class="copy-code-btn" data-copy-console="library">COPY</button>
               </div>
@@ -662,13 +673,27 @@
         aria-label="Ajit Rathod Fullscreen Resume PDF"
       >
         <div class="pdf-summary-fallback">
-          <span class="mint-tag">RESUME SUMMARY</span>
+          <span class="mint-tag">MOBILE RESUME SHEET • 1 PAGE</span>
           <h3 class="heading-sm text-white">AJIT RATHOD — SOFTWARE ENGINEER</h3>
           <p class="row-desc text-smoke">
-            Inline PDF preview is not supported in this browser. Download or open the PDF directly.
+            ajitrathod0805@gmail.com • +91 7829391713 • Vijayapura, India
           </p>
+          <div class="fallback-resume-grid">
+            <div class="fallback-resume-item">
+              <span class="mono-label mono-label--light">EDUCATION</span>
+              <p>B.E. Computer Science (2022–2026) • BLDEA's V.P. Dr. P.G. Halakatti CET • CGPA: 7.1/10</p>
+            </div>
+            <div class="fallback-resume-item">
+              <span class="mono-label mono-label--light">PROJECTS</span>
+              <p>1. Inventory Management System (Java, JDBC, MySQL, REST APIs, 7 tables 3NF, ~60% faster queries) • 2. Library Management System (6 tables 3NF, DATEDIFF fine calculation, Postman)</p>
+            </div>
+            <div class="fallback-resume-item">
+              <span class="mono-label mono-label--light">TECHNICAL SKILLS &amp; TRAINING</span>
+              <p>Java (Core, OOP, Collections, Exception Handling), SQL, MySQL, DSA, DBMS, OS, CN, HTML5/CSS3/JS, Git, Postman • TAP Academy &amp; SQLBolt/HackerRank</p>
+            </div>
+          </div>
           <a href="assets/Ajit-Rathod-Resume.pdf" download="Ajit-Rathod-Resume.pdf" class="btn btn-mint">
-            Download Ajit Rathod Resume ↓
+            Download Full Resume PDF ↓
           </a>
         </div>
       </object>
