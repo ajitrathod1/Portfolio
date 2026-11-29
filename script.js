@@ -203,7 +203,8 @@ function initHero3DScene() {
       t += 0.015;
       const cx = w / 2;
       const cy = h / 2;
-      const spread = isExploded ? 1.4 : 1;
+      const fit = Math.min(1, w / 380);
+      const spread = (isExploded ? 1.32 : 1) * fit;
 
       const offsets = [
         [-64 * spread, 62 * spread],
@@ -215,11 +216,11 @@ function initHero3DScene() {
       ];
 
       offsets.forEach(([ox, oy], i) => {
-        const bob = prefersReducedMotion ? 0 : Math.sin(t + i * 1.1) * 6;
-        const bw = i === 5 ? 74 : 104;
-        const bh = i === 5 ? 68 : 74;
+        const bob = prefersReducedMotion ? 0 : Math.sin(t + i * 1.1) * 6 * fit;
+        const bw = (i === 5 ? 74 : 104) * fit;
+        const bh = (i === 5 ? 68 : 74) * fit;
         const tc = i === 1 || i === 4 ? '#ffffff' : '#111111';
-        drawRoundedBox(cx + ox - bw / 2, cy + oy + bob - bh / 2, bw, bh, 18, colors2D[i], labels2D[i], tc);
+        drawRoundedBox(cx + ox - bw / 2, cy + oy + bob - bh / 2, bw, bh, 16 * fit, colors2D[i], labels2D[i], tc);
       });
 
       requestAnimationFrame(render2D);
@@ -421,7 +422,12 @@ function initHero3DScene() {
     const width = wrap.clientWidth;
     const height = wrap.clientHeight;
     if (!width || !height) return;
-    camera.aspect = width / height;
+    const aspect = width / height;
+    camera.aspect = aspect;
+    // Pull camera slightly back on narrow phone viewports so 3D blocks never clip horizontally
+    camera.position.z = aspect < 1.05
+      ? Math.min(9.8, 7.35 * (1.05 / Math.max(0.68, aspect)))
+      : 7.35;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
   }
