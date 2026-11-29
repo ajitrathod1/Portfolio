@@ -85,7 +85,7 @@ html {
   scroll-padding-top: 5.5rem;
   font-size: 16px;
   background-color: var(--bg-page);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -102,8 +102,12 @@ body {
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 220ms ease, color 220ms ease;
+}
+
+main {
+  padding-top: 4.75rem;
 }
 
 a {
@@ -327,9 +331,11 @@ code {
    Top Navigation Bar (4.75rem height)
    ========================================================================== */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 50;
+  left: 0;
+  right: 0;
+  z-index: 80;
   height: 4.75rem;
   background-color: var(--bg-page);
   background-image:
@@ -1489,6 +1495,10 @@ code {
 
   .site-header {
     height: 4.25rem;
+  }
+
+  main {
+    padding-top: 4.25rem;
   }
 
   .header-actions {

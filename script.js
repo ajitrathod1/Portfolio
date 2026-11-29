@@ -49,111 +49,109 @@ function initHero3DScene() {
 
   const BLOCK_SPECS = [
     {
+      shape: 'slab',
       label: 'MYSQL',
       sub: '3NF • INDEX',
       sideLabel: '3NF',
       topLabel: 'DB',
-      size: [1.34, 0.84, 1.20],
+      size: [1.46, 0.78, 1.22],
       radius: 0.16,
       color: 0xffffff,
       textColor: '#111111',
       accentColor: '#111111',
       roughness: 0.48,
       metalness: 0.04,
-      stackedPos: [-0.68, -0.80, 0.10],
-      explodedPos: [-0.94, -0.92, 0.36],
+      stackedPos: [-0.70, -0.82, 0.10],
+      explodedPos: [-0.96, -0.94, 0.36],
       dropHeight: 1.25,
       baseRot: [0.02, 0.14, 0.0],
       delay: 0.0
     },
     {
+      shape: 'cube',
       label: 'JAVA',
       sub: 'CORE • OOP',
       sideLabel: 'JVM',
       topLabel: 'OOP',
-      size: [1.26, 0.90, 1.18],
-      radius: 0.17,
+      size: [1.18, 1.04, 1.18],
+      radius: 0.22,
       color: 0x0b0c0e,
       textColor: '#ffffff',
       accentColor: '#c6fabd',
       roughness: 0.40,
       metalness: 0.22,
-      stackedPos: [0.64, -0.78, -0.08],
+      stackedPos: [0.66, -0.76, -0.08],
       explodedPos: [0.94, -0.88, -0.26],
       dropHeight: 1.32,
       baseRot: [-0.02, -0.18, 0.0],
       delay: 0.14
     },
     {
+      shape: 'hex',
       label: 'JDBC',
       sub: 'ACID • TXN',
-      sideLabel: 'SQL',
-      topLabel: 'TXN',
-      size: [1.28, 0.78, 1.08],
-      radius: 0.15,
+      size: [1.18, 1.06, 0.92],
+      radius: 0.14,
       color: 0xb8895a,
       textColor: '#111111',
       accentColor: '#111111',
       roughness: 0.52,
       metalness: 0.05,
-      stackedPos: [-0.36, 0.02, 0.16],
-      explodedPos: [-0.78, 0.12, 0.44],
+      stackedPos: [-0.42, 0.06, 0.16],
+      explodedPos: [-0.82, 0.16, 0.44],
       dropHeight: 1.38,
-      baseRot: [0.01, 0.10, 0.0],
+      baseRot: [0.02, 0.12, 0.04],
       delay: 0.28
     },
     {
+      shape: 'capsule',
       label: 'REST',
       sub: 'API • JSON',
-      sideLabel: 'HTTP',
-      topLabel: 'API',
-      size: [1.00, 0.78, 0.98],
+      size: [1.36, 0.72, 0.88],
       radius: 0.16,
       color: 0x9be894,
       textColor: '#111111',
       accentColor: '#111111',
       roughness: 0.40,
       metalness: 0.06,
-      stackedPos: [0.72, 0.04, -0.02],
-      explodedPos: [0.98, 0.16, 0.24],
+      stackedPos: [0.74, 0.08, 0.02],
+      explodedPos: [0.98, 0.20, 0.26],
       dropHeight: 1.44,
-      baseRot: [-0.02, -0.14, 0.0],
+      baseRot: [-0.02, -0.14, -0.04],
       delay: 0.42
     },
     {
+      shape: 'octagon',
       label: 'DSA',
       sub: 'ALGO',
-      sideLabel: 'OOP',
-      topLabel: 'CS',
-      size: [1.04, 0.72, 1.00],
-      radius: 0.15,
+      size: [1.08, 1.02, 0.86],
+      radius: 0.14,
       color: 0x24262b,
       textColor: '#ffffff',
       accentColor: '#f7e800',
       roughness: 0.34,
       metalness: 0.48,
-      stackedPos: [-0.08, 0.80, 0.02],
-      explodedPos: [-0.34, 1.02, -0.20],
+      stackedPos: [-0.10, 0.88, 0.02],
+      explodedPos: [-0.36, 1.08, -0.20],
       dropHeight: 1.48,
       baseRot: [0.02, 0.16, 0.0],
       delay: 0.56
     },
     {
+      shape: 'disc',
       label: 'SQL',
       sub: 'INDEX',
-      sideLabel: 'KEY',
-      topLabel: 'IDX',
-      size: [0.76, 0.68, 0.74],
+      size: [0.88, 0.88, 0.54],
       radius: 0.14,
       color: 0xf2dc00,
       textColor: '#111111',
       accentColor: '#111111',
       roughness: 0.28,
       metalness: 0.20,
-      stackedPos: [0.70, 0.78, 0.20],
-      explodedPos: [0.96, 1.02, 0.46],
+      stackedPos: [0.74, 0.86, 0.22],
+      explodedPos: [0.98, 1.06, 0.46],
       dropHeight: 1.52,
-      baseRot: [-0.03, -0.22, 0.0],
+      baseRot: [-0.04, -0.22, 0.0],
       delay: 0.70
     }
   ];
@@ -296,32 +294,86 @@ function initHero3DScene() {
   shadowPlane.receiveShadow = true;
   scene.add(shadowPlane);
 
-  function createRoundedBlockGeometry(width, height, depth, radius) {
-    const r = Math.min(radius, width * 0.24, height * 0.24, depth * 0.24);
-    const w = width - r * 2;
-    const h = height - r * 2;
-    const x = -w / 2;
-    const y = -h / 2;
-
+  function createPolygonShape(sides, outerR, cornerRound) {
+    const pts = [];
+    for (let i = 0; i < sides; i += 1) {
+      const angle = (i / sides) * Math.PI * 2 + Math.PI / sides;
+      pts.push({ x: Math.cos(angle) * outerR, y: Math.sin(angle) * outerR });
+    }
     const shape = new THREE.Shape();
-    shape.moveTo(x + r, y);
-    shape.lineTo(x + w - r, y);
-    shape.quadraticCurveTo(x + w, y, x + w, y + r);
-    shape.lineTo(x + w, y + h - r);
-    shape.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    shape.lineTo(x + r, y + h);
-    shape.quadraticCurveTo(x, y + h, x, y + h - r);
-    shape.lineTo(x, y + r);
-    shape.quadraticCurveTo(x, y, x + r, y);
+    for (let i = 0; i < sides; i += 1) {
+      const prev = pts[(i - 1 + sides) % sides];
+      const curr = pts[i];
+      const next = pts[(i + 1) % sides];
+      const v1x = prev.x - curr.x;
+      const v1y = prev.y - curr.y;
+      const v2x = next.x - curr.x;
+      const v2y = next.y - curr.y;
+      const len1 = Math.hypot(v1x, v1y);
+      const len2 = Math.hypot(v2x, v2y);
+      const r = Math.min(cornerRound, len1 * 0.3, len2 * 0.3);
+      const p1x = curr.x + (v1x / len1) * r;
+      const p1y = curr.y + (v1y / len1) * r;
+      const p2x = curr.x + (v2x / len2) * r;
+      const p2y = curr.y + (v2y / len2) * r;
+      if (i === 0) shape.moveTo(p1x, p1y);
+      else shape.lineTo(p1x, p1y);
+      shape.quadraticCurveTo(curr.x, curr.y, p2x, p2y);
+    }
+    shape.closePath();
+    return shape;
+  }
+
+  function createShapeGeometry(spec) {
+    const [width, height, depth] = spec.size;
+    const r = Math.min(spec.radius, width * 0.24, height * 0.24, depth * 0.24);
+    let shape;
+
+    if (spec.shape === 'hex') {
+      shape = createPolygonShape(6, Math.min(width, height) * 0.5 - r * 0.85, 0.14);
+    } else if (spec.shape === 'octagon') {
+      shape = createPolygonShape(8, Math.min(width, height) * 0.5 - r * 0.85, 0.10);
+    } else if (spec.shape === 'disc') {
+      shape = new THREE.Shape();
+      const discR = Math.min(width, height) * 0.5 - r;
+      shape.absarc(0, 0, discR, 0, Math.PI * 2, false);
+    } else if (spec.shape === 'capsule') {
+      const cw = width - r * 2;
+      const ch = height - r * 2;
+      const capR = ch / 2;
+      const straight = Math.max(0.05, cw - ch);
+      const hx = straight / 2;
+      shape = new THREE.Shape();
+      shape.moveTo(-hx, -capR);
+      shape.lineTo(hx, -capR);
+      shape.absarc(hx, 0, capR, -Math.PI / 2, Math.PI / 2, false);
+      shape.lineTo(-hx, capR);
+      shape.absarc(-hx, 0, capR, Math.PI / 2, (Math.PI * 3) / 2, false);
+    } else {
+      const w = width - r * 2;
+      const h = height - r * 2;
+      const x = -w / 2;
+      const y = -h / 2;
+      shape = new THREE.Shape();
+      shape.moveTo(x + r, y);
+      shape.lineTo(x + w - r, y);
+      shape.quadraticCurveTo(x + w, y, x + w, y + r);
+      shape.lineTo(x + w, y + h - r);
+      shape.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      shape.lineTo(x + r, y + h);
+      shape.quadraticCurveTo(x, y + h, x, y + h - r);
+      shape.lineTo(x, y + r);
+      shape.quadraticCurveTo(x, y, x + r, y);
+    }
 
     const geom = new THREE.ExtrudeGeometry(shape, {
-      depth: depth - r * 2,
+      depth: Math.max(0.12, depth - r * 2),
       bevelEnabled: true,
       bevelSegments: 7,
       steps: 1,
       bevelSize: r,
       bevelThickness: r,
-      curveSegments: 12
+      curveSegments: 24
     });
     geom.center();
     geom.computeVertexNormals();
@@ -374,7 +426,7 @@ function initHero3DScene() {
   BLOCK_SPECS.forEach((spec, idx) => {
     const group = new THREE.Group();
 
-    const geom = createRoundedBlockGeometry(spec.size[0], spec.size[1], spec.size[2], spec.radius);
+    const geom = createShapeGeometry(spec);
     const mat = new THREE.MeshStandardMaterial({
       color: spec.color,
       roughness: spec.roughness,
@@ -387,9 +439,8 @@ function initHero3DScene() {
     mesh.receiveShadow = true;
     group.add(mesh);
 
+    const isBox = spec.shape === 'slab' || spec.shape === 'cube';
     const frontTex = createFaceDecalTexture(spec.label, spec.sub, spec.textColor, spec.accentColor, false);
-    const sideTex = createFaceDecalTexture(spec.sideLabel, '', spec.textColor, spec.accentColor, true);
-    const topTex = createFaceDecalTexture(spec.topLabel, '', spec.textColor, spec.accentColor, true);
 
     const makePlate = (tex, w, h, pos, rot) => {
       const pMat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0 });
@@ -400,13 +451,22 @@ function initHero3DScene() {
       return pMat;
     };
 
+    const fw = isBox ? spec.size[0] * 0.78 : spec.size[0] * 0.62;
+    const fh = isBox ? spec.size[1] * 0.72 : spec.size[1] * 0.56;
     const plateMats = [
-      makePlate(frontTex, spec.size[0] * 0.78, spec.size[1] * 0.72, [0, 0, spec.size[2] / 2 + 0.004], [0, 0, 0]),
-      makePlate(frontTex, spec.size[0] * 0.78, spec.size[1] * 0.72, [0, 0, -spec.size[2] / 2 - 0.004], [0, Math.PI, 0]),
-      makePlate(sideTex, spec.size[2] * 0.70, spec.size[1] * 0.64, [spec.size[0] / 2 + 0.004, 0, 0], [0, Math.PI / 2, 0]),
-      makePlate(sideTex, spec.size[2] * 0.70, spec.size[1] * 0.64, [-spec.size[0] / 2 - 0.004, 0, 0], [0, -Math.PI / 2, 0]),
-      makePlate(topTex, spec.size[0] * 0.68, spec.size[2] * 0.60, [0, spec.size[1] / 2 + 0.004, 0], [-Math.PI / 2, 0, 0])
+      makePlate(frontTex, fw, fh, [0, 0, spec.size[2] / 2 + 0.005], [0, 0, 0]),
+      makePlate(frontTex, fw, fh, [0, 0, -spec.size[2] / 2 - 0.005], [0, Math.PI, 0])
     ];
+
+    if (isBox) {
+      const sideTex = createFaceDecalTexture(spec.sideLabel, '', spec.textColor, spec.accentColor, true);
+      const topTex = createFaceDecalTexture(spec.topLabel, '', spec.textColor, spec.accentColor, true);
+      plateMats.push(
+        makePlate(sideTex, spec.size[2] * 0.70, spec.size[1] * 0.64, [spec.size[0] / 2 + 0.005, 0, 0], [0, Math.PI / 2, 0]),
+        makePlate(sideTex, spec.size[2] * 0.70, spec.size[1] * 0.64, [-spec.size[0] / 2 - 0.005, 0, 0], [0, -Math.PI / 2, 0]),
+        makePlate(topTex, spec.size[0] * 0.68, spec.size[2] * 0.60, [0, spec.size[1] / 2 + 0.005, 0], [-Math.PI / 2, 0, 0])
+      );
+    }
 
     cluster.add(group);
     blocks.push({
