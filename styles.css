@@ -525,11 +525,16 @@ code {
    Hero Section
    ========================================================================== */
 .hero {
-  padding-top: var(--spacing-16);
+  padding-top: var(--spacing-24);
   padding-bottom: var(--spacing-64);
-  min-height: calc(100vh - 4.75rem);
-  display: flex;
-  align-items: center;
+}
+
+@media (min-width: 1025px) and (min-aspect-ratio: 1 / 1) {
+  .hero {
+    min-height: min(680px, calc(100vh - 4.75rem));
+    display: flex;
+    align-items: center;
+  }
 }
 
 .hero-grid {
@@ -1463,6 +1468,22 @@ code {
     padding: 8px 12px;
   }
 
+  .hero-grid {
+    gap: var(--spacing-24);
+  }
+
+  .hero-3d-wrap {
+    height: 410px;
+  }
+
+  .dev-project-card,
+  .contact-card {
+    gap: var(--spacing-24);
+    padding: var(--spacing-24);
+  }
+}
+
+@media (max-width: 860px) {
   .hero-grid,
   .dev-project-card,
   .contact-card,
@@ -1471,7 +1492,7 @@ code {
   }
 
   .hero-visual {
-    justify-content: flex-start;
+    justify-content: center;
   }
 
   .editorial-row,
