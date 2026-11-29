@@ -21,6 +21,7 @@
     <div class="container header-inner">
       <a href="#hero" class="brand-mark" aria-label="Ajit Rathod Home">
         <span class="brand-monogram">AR</span>
+        <span class="brand-role">Java Full Stack Developer</span>
       </a>
 
       <nav class="nav-pill" id="navPill" aria-label="Primary Navigation">
@@ -112,7 +113,7 @@
               <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-label="Interactive 3D blocks representing Java, MySQL, JDBC, REST, SQL, and DSA"></canvas>
             </div>
             <figcaption class="hero-caption">
-              <span class="mono-label">Drag to rotate</span>
+              <span class="mono-label">Click any shape or drag to rotate</span>
               <div class="stage-controls">
                 <button type="button" class="stage-btn" id="replayBuildBtn">Rebuild</button>
                 <button type="button" class="stage-btn" id="toggleExplodeBtn" aria-pressed="false">Explode</button>
@@ -569,6 +570,34 @@
 
     <div class="footer-watermark" aria-hidden="true">AJIT RATHOD</div>
   </footer>
+
+  <!-- 3D Shape Skill Detail Popup Modal -->
+  <div class="skill-modal-backdrop" id="skillModal" hidden role="dialog" aria-modal="true" aria-labelledby="skillModalTitle">
+    <div class="skill-modal-card">
+      <div class="skill-modal-head">
+        <div class="skill-modal-badges">
+          <span class="mint-tag" id="skillModalCategory">SKILL</span>
+          <span class="mono-label" id="skillModalTag">STACK MODULE</span>
+        </div>
+        <button type="button" class="stage-btn" id="closeSkillModalBtn" aria-label="Close Skill Details">Close [Esc]</button>
+      </div>
+
+      <h3 class="heading-md" id="skillModalTitle">JAVA</h3>
+      <p class="row-desc" id="skillModalSummary"></p>
+
+      <div class="skill-modal-section">
+        <span class="mono-label mono-strong">What I Know</span>
+        <ul class="skill-modal-list" id="skillModalList"></ul>
+      </div>
+
+      <div class="skill-modal-section skill-modal-applied">
+        <span class="mono-label mono-strong">Applied In</span>
+        <p class="row-desc" id="skillModalApplied"></p>
+      </div>
+
+      <div class="skill-modal-switcher" id="skillModalSwitcher" aria-label="Switch skill block"></div>
+    </div>
+  </div>
 
   <!-- Fullscreen Resume PDF Overlay (Opens only when user clicks View in Fullscreen) -->
   <div class="pdf-fullscreen-modal" id="resumeFullscreenModal" hidden role="dialog" aria-modal="true" aria-label="Resume PDF Fullscreen Viewer">

@@ -358,7 +358,17 @@ code {
 .brand-mark {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   flex-shrink: 0;
+}
+
+.brand-role {
+  font-family: var(--font-suisseintl);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  white-space: nowrap;
 }
 
 .brand-monogram {
@@ -1623,6 +1633,10 @@ code {
     flex-wrap: wrap;
   }
 
+  .brand-role {
+    font-size: 12px;
+  }
+
   .contact-card {
     padding: 22px;
     border-radius: 24px;
@@ -1662,5 +1676,115 @@ code {
     flex: 1;
     text-align: center;
     padding: 9px 10px;
+  }
+}
+
+/* ==========================================================================
+   3D Shape Skill Detail Popup Modal
+   ========================================================================== */
+.skill-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  background-color: rgba(8, 12, 20, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-16);
+}
+
+.skill-modal-backdrop[hidden] {
+  display: none;
+}
+
+.skill-modal-card {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--bg-card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-cards);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: skillPopIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes skillPopIn {
+  from { opacity: 0; transform: scale(0.94) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.skill-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.skill-modal-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skill-modal-section {
+  background-color: var(--bg-mist);
+  border-radius: var(--radius-2xl);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skill-modal-list {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.skill-modal-applied .row-desc {
+  font-size: 14.5px;
+}
+
+.skill-modal-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.skill-switch-chip {
+  font-family: var(--font-suisseintlmono);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: var(--radius-tags);
+  background-color: var(--bg-mist);
+  border: 1px solid var(--hairline);
+  color: var(--ink-primary);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.skill-switch-chip:hover {
+  background-color: var(--color-mint-chip);
+  color: #080c14;
+}
+
+.skill-switch-chip.is-active {
+  background-color: var(--ink-primary);
+  color: var(--bg-card);
+  border-color: var(--ink-primary);
+}
+
+@media (max-width: 400px) {
+  .brand-role {
+    font-size: 11px;
   }
 }

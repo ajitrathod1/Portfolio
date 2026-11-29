@@ -1,6 +1,119 @@
 'use strict';
 
 /**
+ * Resume-Verified Skill Details for Interactive 3D Shapes Popup
+ */
+const SKILL_DETAILS = {
+  JAVA: {
+    category: 'Programming Language',
+    tag: 'CORE JAVA',
+    summary: 'Strong fundamentals in Core Java used to build structured, database-driven applications and REST backends.',
+    items: [
+      'Core Java syntax, Object-Oriented Programming (OOP) principles & clean modular design',
+      'Collections Framework (List, Map, Set) for data handling',
+      'Exception Handling for safe error recovery and validation',
+      'Java JDBC application architecture'
+    ],
+    applied: 'Inventory Management System, Library Management System, and TAP Academy Full Stack Java Development.'
+  },
+  MYSQL: {
+    category: 'Relational Database',
+    tag: 'SCHEMA & STORAGE',
+    summary: 'Hands-on relational database modeling focused on normalized schemas, fast indexed lookups, and ACID safety.',
+    items: [
+      '3NF Normalization & Foreign Key constraints across multi-table schemas',
+      'B-Tree Indexing on high-frequency columns (~60% faster key queries)',
+      'Multi-table JOINs, GROUP BY, and aggregate reporting queries',
+      'Stored Procedures, Triggers, and Transaction isolation'
+    ],
+    applied: 'Inventory System (7 tables, 3NF), Library System (6 tables, zero orphan records), and SQLBolt / HackerRank (MySQL).'
+  },
+  JDBC: {
+    category: 'Database Connectivity',
+    tag: 'TRANSACTIONS & CRUD',
+    summary: 'Building safe Java-to-MySQL persistence layers with parameterized queries and atomic transaction control.',
+    items: [
+      'PreparedStatement CRUD operations preventing SQL injection',
+      'Transaction handling (commit / rollback) for concurrent stock & loan operations',
+      'Referential integrity enforcement across foreign-key-linked tables',
+      'Automated DATEDIFF overdue fine workflows inside transactions'
+    ],
+    applied: 'Core persistence layer in both Inventory Management System and Library Management System.'
+  },
+  REST: {
+    category: 'Backend APIs & Testing',
+    tag: 'ENDPOINTS & JSON',
+    summary: 'Designing clean REST API endpoints and validating request/response contracts with Postman.',
+    items: [
+      'REST API endpoints for products, orders, book search, and issue workflows',
+      'JSON request/response payload design and status verification',
+      'End-to-end endpoint testing and flow validation using Postman',
+      'Web basics integration: HTML5, CSS3, and JavaScript'
+    ],
+    applied: 'REST layers of Inventory Management System and Library Management System.'
+  },
+  DSA: {
+    category: 'CS Fundamentals',
+    tag: 'PROBLEM SOLVING',
+    summary: 'Core computer science principles and ongoing problem-solving practice for clean, efficient code.',
+    items: [
+      'Data Structures & Algorithms (arrays, strings, linked structures, trees, hashing, sorting/searching)',
+      'Database Management Systems (DBMS) & Object-Oriented Programming (OOP)',
+      'Operating Systems & Computer Networks fundamentals',
+      'Git, GitHub, and VS Code development workflow'
+    ],
+    applied: 'B.E. Computer Science coursework and daily Java problem-solving practice.'
+  },
+  SQL: {
+    category: 'Querying & Analytics',
+    tag: 'REPORTING & TUNING',
+    summary: 'Writing optimized SQL queries for business alerts, reporting, and fast search operations.',
+    items: [
+      'Complex JOINs and GROUP BY aggregate sales & defaulter reports',
+      'DATEDIFF date calculations for automated overdue fine computation',
+      'Index tuning on title, author, and high-frequency lookup columns',
+      'Completed SQLBolt curriculum and HackerRank (MySQL) challenges'
+    ],
+    applied: 'Low-stock alerts, sales summaries, most-issued book reports, and defaulter tracking.'
+  }
+};
+
+function openSkillModal(skillKey) {
+  const modal = document.getElementById('skillModal');
+  const data = SKILL_DETAILS[skillKey];
+  if (!modal || !data) return;
+
+  document.getElementById('skillModalCategory').textContent = data.category;
+  document.getElementById('skillModalTag').textContent = data.tag;
+  document.getElementById('skillModalTitle').textContent = skillKey;
+  document.getElementById('skillModalSummary').textContent = data.summary;
+  document.getElementById('skillModalApplied').textContent = data.applied;
+
+  const listEl = document.getElementById('skillModalList');
+  listEl.innerHTML = data.items.map((item) => `<li>${item}</li>`).join('');
+
+  const switcherEl = document.getElementById('skillModalSwitcher');
+  switcherEl.innerHTML = Object.keys(SKILL_DETAILS)
+    .map(
+      (key) =>
+        `<button type="button" class="skill-switch-chip${key === skillKey ? ' is-active' : ''}" data-skill-switch="${key}">${key}</button>`
+    )
+    .join('');
+
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  const closeBtn = document.getElementById('closeSkillModalBtn');
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeSkillModal() {
+  const modal = document.getElementById('skillModal');
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  document.body.style.overflow = '';
+}
+
+/**
  * Resume-Verified Implementation Specs for Ajit's Projects
  */
 const PROJECT_SNIPPETS = {
@@ -194,6 +307,9 @@ function initHero3DScene() {
       ctx.fillText(text, x + w / 2, y + h / 2);
     }
 
+    let pointerDown2D = { x: 0, y: 0 };
+    const hitBoxes2D = [];
+
     function render2D() {
       const w = wrap.clientWidth;
       const h = wrap.clientHeight;
@@ -213,16 +329,38 @@ function initHero3DScene() {
         [62 * spread, -74 * spread]
       ];
 
+      hitBoxes2D.length = 0;
       offsets.forEach(([ox, oy], i) => {
         const bob = prefersReducedMotion ? 0 : Math.sin(t + i * 1.1) * 6 * fit;
         const bw = (i === 5 ? 74 : 104) * fit;
         const bh = (i === 5 ? 68 : 74) * fit;
+        const bx = cx + ox - bw / 2;
+        const by = cy + oy + bob - bh / 2;
         const tc = i === 1 || i === 4 ? '#ffffff' : '#111111';
-        drawRoundedBox(cx + ox - bw / 2, cy + oy + bob - bh / 2, bw, bh, 16 * fit, colors2D[i], labels2D[i], tc);
+        drawRoundedBox(bx, by, bw, bh, 16 * fit, colors2D[i], labels2D[i], tc);
+        hitBoxes2D.push({ label: labels2D[i], x: bx, y: by, w: bw, h: bh });
       });
 
       requestAnimationFrame(render2D);
     }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      pointerDown2D = { x: e.clientX, y: e.clientY };
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      if (Math.hypot(e.clientX - pointerDown2D.x, e.clientY - pointerDown2D.y) > 8) return;
+      const rect = canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      for (let i = hitBoxes2D.length - 1; i >= 0; i -= 1) {
+        const box = hitBoxes2D[i];
+        if (px >= box.x && px <= box.x + box.w && py >= box.y && py <= box.y + box.h) {
+          openSkillModal(box.label);
+          break;
+        }
+      }
+    });
 
     if (explodeBtn) {
       explodeBtn.addEventListener('click', () => {
@@ -468,13 +606,17 @@ function initHero3DScene() {
       );
     }
 
+    mesh.userData.skillLabel = spec.label;
+
     cluster.add(group);
     blocks.push({
       group,
+      mesh,
       mat,
       plateMats,
       spec,
-      phase: idx * 1.15
+      phase: idx * 1.15,
+      hoverScale: 1
     });
   });
 
@@ -504,14 +646,39 @@ function initHero3DScene() {
   let currentRotX = 0.08;
   let isDragging = false;
   let prevPointer = { x: 0, y: 0 };
+  let downPointer = { x: 0, y: 0 };
+  let hoveredLabel = null;
+
+  const raycaster = new THREE.Raycaster();
+  const pointerNDC = new THREE.Vector2();
+  const pickMeshes = blocks.map((b) => b.mesh);
+
+  function getHitSkillLabel(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    pointerNDC.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    pointerNDC.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointerNDC, camera);
+    const hits = raycaster.intersectObjects(pickMeshes, false);
+    return hits.length > 0 ? hits[0].object.userData.skillLabel : null;
+  }
 
   wrap.addEventListener('pointerdown', (e) => {
     isDragging = true;
     prevPointer = { x: e.clientX, y: e.clientY };
+    downPointer = { x: e.clientX, y: e.clientY };
   });
 
-  window.addEventListener('pointerup', () => {
+  window.addEventListener('pointerup', (e) => {
+    if (!isDragging) return;
     isDragging = false;
+    const moved = Math.hypot(e.clientX - downPointer.x, e.clientY - downPointer.y);
+    if (moved < 6) {
+      const hitLabel = getHitSkillLabel(e.clientX, e.clientY);
+      if (hitLabel) {
+        openSkillModal(hitLabel);
+      }
+    }
   });
 
   wrap.addEventListener('pointermove', (e) => {
@@ -524,6 +691,9 @@ function initHero3DScene() {
       return;
     }
 
+    hoveredLabel = getHitSkillLabel(e.clientX, e.clientY);
+    wrap.style.cursor = hoveredLabel ? 'pointer' : 'grab';
+
     const rect = wrap.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
@@ -532,6 +702,8 @@ function initHero3DScene() {
   });
 
   wrap.addEventListener('pointerleave', () => {
+    hoveredLabel = null;
+    wrap.style.cursor = 'grab';
     if (!isDragging) {
       targetRotY = -0.22;
       targetRotX = 0.08;
@@ -580,7 +752,8 @@ function initHero3DScene() {
     cluster.rotation.x = currentRotX;
     cluster.position.y = scrollNorm * 0.18;
 
-    blocks.forEach(({ group, mat, plateMats, spec, phase }) => {
+    blocks.forEach((block) => {
+      const { group, mat, plateMats, spec, phase } = block;
       const dropDuration = 0.62;
       const localT = prefersReducedMotion
         ? 1
@@ -598,6 +771,10 @@ function initHero3DScene() {
       const floatX = prefersReducedMotion ? 0 : Math.cos(totalSec * 0.7 + phase) * 0.016 * settleWeight;
       const rotFloatX = prefersReducedMotion ? 0 : Math.sin(totalSec * 0.65 + phase) * 0.032 * settleWeight;
       const rotFloatY = prefersReducedMotion ? 0 : Math.cos(totalSec * 0.55 + phase) * 0.044 * settleWeight;
+
+      const targetScale = hoveredLabel === spec.label ? 1.07 : 1;
+      block.hoverScale += (targetScale - block.hoverScale) * 0.14;
+      group.scale.setScalar(block.hoverScale);
 
       group.position.set(tx + floatX, py + floatY, tz);
       group.rotation.set(
@@ -906,8 +1083,31 @@ document.addEventListener('DOMContentLoaded', () => {
     closeResumeBtn.addEventListener('click', closeResumeFullscreen);
   }
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeResumeFullscreen();
+    if (e.key === 'Escape') {
+      closeResumeFullscreen();
+      closeSkillModal();
+    }
   });
+
+  // 3D Shape Skill Modal Listeners
+  const skillModal = document.getElementById('skillModal');
+  const closeSkillBtn = document.getElementById('closeSkillModalBtn');
+  const skillSwitcher = document.getElementById('skillModalSwitcher');
+
+  if (closeSkillBtn) {
+    closeSkillBtn.addEventListener('click', closeSkillModal);
+  }
+  if (skillModal) {
+    skillModal.addEventListener('click', (e) => {
+      if (e.target === skillModal) closeSkillModal();
+    });
+  }
+  if (skillSwitcher) {
+    skillSwitcher.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-skill-switch]');
+      if (btn) openSkillModal(btn.dataset.skillSwitch);
+    });
+  }
 
   // Light / Dark Grid Theme Toggle
   const themeBtn = document.getElementById('themeToggleBtn');
