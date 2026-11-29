@@ -79,6 +79,7 @@ const SKILL_DETAILS = {
 };
 
 let skillModalCloseTimer = null;
+let skillLastFocus = null;
 
 function openSkillModal(skillKey) {
   const modal = document.getElementById('skillModal');
@@ -88,6 +89,10 @@ function openSkillModal(skillKey) {
   if (skillModalCloseTimer) {
     clearTimeout(skillModalCloseTimer);
     skillModalCloseTimer = null;
+  }
+
+  if (modal.hidden) {
+    skillLastFocus = document.activeElement;
   }
 
   document.getElementById('skillModalCategory').textContent = data.category;
@@ -128,9 +133,14 @@ function closeSkillModal() {
   if (!modal || modal.hidden) return;
   modal.classList.remove('is-open');
   document.body.style.overflow = '';
+  const focusTarget = skillLastFocus;
+  skillLastFocus = null;
   skillModalCloseTimer = setTimeout(() => {
     modal.hidden = true;
     skillModalCloseTimer = null;
+    if (focusTarget && typeof focusTarget.focus === 'function') {
+      focusTarget.focus();
+    }
   }, 280);
 }
 
@@ -820,6 +830,28 @@ function initHero3DScene() {
 document.addEventListener('DOMContentLoaded', () => {
   initHero3DScene();
 
+  // Unified Floating Toast Helper
+  const globalToast = document.getElementById('globalToast');
+  let toastTimer = null;
+  function showToast(message) {
+    if (!globalToast) return;
+    globalToast.textContent = message;
+    globalToast.classList.add('is-visible');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      globalToast.classList.remove('is-visible');
+    }, 2200);
+  }
+
+  // Header Frosted Scroll Separation
+  const siteHeader = document.getElementById('top');
+  function updateHeaderScrollState() {
+    if (!siteHeader) return;
+    siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+  }
+  updateHeaderScrollState();
+  window.addEventListener('scroll', updateHeaderScrollState, { passive: true });
+
   // Project Consoles (Stack & DB / API & Reports tabs)
   document.querySelectorAll('.dev-console').forEach((consoleEl) => {
     const projKey = consoleEl.dataset.project;
@@ -860,6 +892,7 @@ document.addEventListener('DOMContentLoaded', () => {
           temp.remove();
         }
         copyBtn.textContent = 'Copied';
+        showToast('Snippet copied to clipboard');
         setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1600);
       });
     }
@@ -954,6 +987,7 @@ document.addEventListener('DOMContentLoaded', () => {
         copyToast.classList.remove('is-visible');
       }, 2000);
     }
+    showToast(`Copied ${email}`);
   }
 
   if (copyHeroBtn) {

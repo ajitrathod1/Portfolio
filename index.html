@@ -624,33 +624,48 @@
         class="pdf-modal-frame"
         aria-label="Ajit Rathod Fullscreen Resume PDF"
       >
-        <div class="pdf-summary-fallback">
+        <div class="pdf-summary-fallback pdf-summary-fallback--inline">
           <span class="mint-tag">Resume Summary</span>
           <h3 class="heading-sm text-white">Ajit Rathod — Software Engineer</h3>
           <p class="row-desc text-smoke">
-            ajitrathod0805@gmail.com • +91 7829391713 • Vijayapura, India
+            Inline PDF preview is unavailable. Download or open the PDF directly.
           </p>
-          <div class="fallback-resume-grid">
-            <div class="fallback-resume-item">
-              <span class="mono-label mono-label--light">Education</span>
-              <p>B.E. Computer Science (2022–2026) • BLDEA's V.P. Dr. P.G. Halakatti CET • CGPA: 7.1/10</p>
-            </div>
-            <div class="fallback-resume-item">
-              <span class="mono-label mono-label--light">Projects</span>
-              <p>1. Inventory Management System (Java, JDBC, MySQL, REST APIs, 7 tables 3NF, ~60% faster queries) • 2. Library Management System (6 tables 3NF, DATEDIFF fine calculation, Postman)</p>
-            </div>
-            <div class="fallback-resume-item">
-              <span class="mono-label mono-label--light">Skills &amp; Training</span>
-              <p>Java (Core, OOP, Collections, Exception Handling), SQL, MySQL, DSA, DBMS, OS, CN, HTML5/CSS3/JS, Git, Postman • TAP Academy &amp; SQLBolt/HackerRank</p>
-            </div>
-          </div>
           <a href="assets/Ajit-Rathod-Resume.pdf" download="Ajit-Rathod-Resume.pdf" class="btn btn-mint">
             Download Full Resume PDF ↓
           </a>
         </div>
       </object>
+
+      <!-- Mobile-Guaranteed Resume Summary Sheet inside Fullscreen View -->
+      <div class="pdf-summary-fallback pdf-summary-fallback--mobile">
+        <span class="mint-tag">Resume Summary • 1 Page</span>
+        <h3 class="heading-sm text-white">Ajit Rathod — Java Full Stack Developer</h3>
+        <p class="row-desc text-smoke">
+          ajitrathod0805@gmail.com • +91 7829391713 • Vijayapura, India
+        </p>
+        <div class="fallback-resume-grid">
+          <div class="fallback-resume-item">
+            <span class="mono-label mono-label--light">Education</span>
+            <p>B.E. Computer Science (2022–2026) • BLDEA's V.P. Dr. P.G. Halakatti CET • CGPA: 7.1/10</p>
+          </div>
+          <div class="fallback-resume-item">
+            <span class="mono-label mono-label--light">Projects</span>
+            <p>1. Inventory Management System (Java, JDBC, MySQL, REST APIs, 7 tables 3NF, ~60% faster queries) • 2. Library Management System (6 tables 3NF, DATEDIFF fine calculation, Postman)</p>
+          </div>
+          <div class="fallback-resume-item">
+            <span class="mono-label mono-label--light">Skills &amp; Training</span>
+            <p>Java (Core, OOP, Collections, Exception Handling), SQL, MySQL, DSA, DBMS, OS, CN, HTML5/CSS3/JS, Git, Postman • TAP Academy &amp; SQLBolt/HackerRank</p>
+          </div>
+        </div>
+        <a href="assets/Ajit-Rathod-Resume.pdf" download="Ajit-Rathod-Resume.pdf" class="btn btn-mint">
+          Download Full Resume PDF ↓
+        </a>
+      </div>
     </div>
   </div>
+
+  <!-- Unified Floating Toast -->
+  <div class="global-toast" id="globalToast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Three.js r147 UMD build for smooth beveled 3D blocks + offline Canvas2D fallback in script.js -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
