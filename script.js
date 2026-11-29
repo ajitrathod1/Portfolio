@@ -207,7 +207,8 @@ function initHero3DScene() {
       metalness: 0.04,
       stackedPos: [-0.70, -0.82, 0.10],
       explodedPos: [-0.96, -0.94, 0.36],
-      dropHeight: 1.25,
+      entryOffset: [-1.45, -0.85, 0.35],
+      entryRot: [-0.22, -0.45, 0.14],
       baseRot: [0.02, 0.14, 0.0],
       delay: 0.0
     },
@@ -226,9 +227,10 @@ function initHero3DScene() {
       metalness: 0.22,
       stackedPos: [0.66, -0.76, -0.08],
       explodedPos: [0.94, -0.88, -0.26],
-      dropHeight: 1.32,
+      entryOffset: [1.55, -0.35, -0.45],
+      entryRot: [0.18, 0.50, -0.12],
       baseRot: [-0.02, -0.18, 0.0],
-      delay: 0.14
+      delay: 0.12
     },
     {
       shape: 'hex',
@@ -243,9 +245,10 @@ function initHero3DScene() {
       metalness: 0.05,
       stackedPos: [-0.42, 0.06, 0.16],
       explodedPos: [-0.82, 0.16, 0.44],
-      dropHeight: 1.38,
+      entryOffset: [-1.55, 0.25, 0.45],
+      entryRot: [0.24, -0.42, 0.18],
       baseRot: [0.02, 0.12, 0.04],
-      delay: 0.28
+      delay: 0.24
     },
     {
       shape: 'capsule',
@@ -260,9 +263,10 @@ function initHero3DScene() {
       metalness: 0.06,
       stackedPos: [0.74, 0.08, 0.02],
       explodedPos: [0.98, 0.20, 0.26],
-      dropHeight: 1.44,
+      entryOffset: [1.45, 0.95, 0.30],
+      entryRot: [-0.20, 0.48, -0.16],
       baseRot: [-0.02, -0.14, -0.04],
-      delay: 0.42
+      delay: 0.36
     },
     {
       shape: 'octagon',
@@ -277,9 +281,10 @@ function initHero3DScene() {
       metalness: 0.48,
       stackedPos: [-0.10, 0.88, 0.02],
       explodedPos: [-0.36, 1.08, -0.20],
-      dropHeight: 1.48,
+      entryOffset: [-1.15, 1.35, -0.40],
+      entryRot: [0.26, -0.38, 0.14],
       baseRot: [0.02, 0.16, 0.0],
-      delay: 0.56
+      delay: 0.48
     },
     {
       shape: 'disc',
@@ -294,9 +299,10 @@ function initHero3DScene() {
       metalness: 0.20,
       stackedPos: [0.74, 0.86, 0.22],
       explodedPos: [0.98, 1.06, 0.46],
-      dropHeight: 1.52,
+      entryOffset: [0.55, 1.25, 1.55],
+      entryRot: [-0.28, 0.55, -0.18],
       baseRot: [-0.04, -0.22, 0.0],
-      delay: 0.70
+      delay: 0.60
     }
   ];
 
@@ -755,15 +761,11 @@ function initHero3DScene() {
     });
   }
 
-  function easeBlockDrop(t) {
+  // Smooth quartic convergence curve for multi-directional 3D assembly
+  function easeConverge(t) {
     if (t <= 0) return 0;
     if (t >= 1) return 1;
-    if (t < 0.78) {
-      const k = t / 0.78;
-      return k * k * k;
-    }
-    const s = (t - 0.78) / 0.22;
-    return 1 - Math.sin(s * Math.PI) * 0.04;
+    return 1 - Math.pow(1 - t, 4);
   }
 
   function animate(now) {
@@ -785,33 +787,37 @@ function initHero3DScene() {
 
     blocks.forEach((block) => {
       const { group, mat, plateMats, spec, phase } = block;
-      const dropDuration = 0.62;
+      const entryDuration = 0.85;
       const localT = prefersReducedMotion
         ? 1
-        : Math.max(0, Math.min(1, (elapsedSec - spec.delay) / dropDuration));
-      const dropProgress = easeBlockDrop(localT);
+        : Math.max(0, Math.min(1, (elapsedSec - spec.delay) / entryDuration));
+      const converge = easeConverge(localT);
+      const remain = 1 - converge;
 
       const tx = THREE.MathUtils.lerp(spec.stackedPos[0], spec.explodedPos[0], explodeProgress);
       const ty = THREE.MathUtils.lerp(spec.stackedPos[1], spec.explodedPos[1], explodeProgress);
       const tz = THREE.MathUtils.lerp(spec.stackedPos[2], spec.explodedPos[2], explodeProgress);
 
-      const py = ty + (1 - dropProgress) * spec.dropHeight;
+      // Fly in smoothly from each shape's unique 3D vector
+      const px = tx + remain * spec.entryOffset[0];
+      const py = ty + remain * spec.entryOffset[1];
+      const pz = tz + remain * spec.entryOffset[2];
 
-      const settleWeight = localT >= 0.9 ? Math.min(1, (localT - 0.9) / 0.1) : 0;
+      const settleWeight = localT >= 0.85 ? Math.min(1, (localT - 0.85) / 0.15) : 0;
       const floatY = prefersReducedMotion ? 0 : Math.sin(totalSec * 0.9 + phase) * 0.04 * settleWeight;
       const floatX = prefersReducedMotion ? 0 : Math.cos(totalSec * 0.7 + phase) * 0.016 * settleWeight;
       const rotFloatX = prefersReducedMotion ? 0 : Math.sin(totalSec * 0.65 + phase) * 0.032 * settleWeight;
       const rotFloatY = prefersReducedMotion ? 0 : Math.cos(totalSec * 0.55 + phase) * 0.044 * settleWeight;
 
-      const targetScale = hoveredLabel === spec.label ? 1.07 : 1;
+      const targetScale = hoveredLabel === spec.label ? 1.07 : (0.82 + 0.18 * converge);
       block.hoverScale += (targetScale - block.hoverScale) * 0.14;
       group.scale.setScalar(block.hoverScale);
 
-      group.position.set(tx + floatX, py + floatY, tz);
+      group.position.set(px + floatX, py + floatY, pz);
       group.rotation.set(
-        spec.baseRot[0] + rotFloatX,
-        spec.baseRot[1] + rotFloatY,
-        spec.baseRot[2]
+        spec.baseRot[0] + rotFloatX + remain * spec.entryRot[0],
+        spec.baseRot[1] + rotFloatY + remain * spec.entryRot[1],
+        spec.baseRot[2] + remain * spec.entryRot[2]
       );
 
       const alpha = localT <= 0 ? 0 : Math.min(1, localT / 0.35);
