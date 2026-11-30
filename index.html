@@ -9,14 +9,13 @@
   <meta property="og:description" content="Portfolio of Ajit Rathod: Java, JDBC, MySQL 3NF database systems, and REST APIs." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080c14'/%3E%3Ctext x='12' y='43' font-family='monospace' font-weight='700' font-size='28' fill='%23c6fabd'%3EAR%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0d10'/%3E%3Ctext x='12' y='43' font-family='monospace' font-weight='700' font-size='28' fill='%23b8f2b0'%3EAR%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Top Navigation Bar -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#hero" class="brand-mark" aria-label="Ajit Rathod Home">
@@ -45,8 +44,6 @@
         </button>
       </div>
     </div>
-
-    <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav" id="mobileNav" hidden>
       <div class="mobile-nav-inner">
         <a href="#work" class="mobile-nav-link">Projects</a>
@@ -57,23 +54,25 @@
         <a href="#contact" class="btn btn-dark mobile-nav-cta">Contact</a>
       </div>
     </div>
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
   </header>
 
   <main>
-    <!-- Hero Section -->
     <section class="hero" id="hero">
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="hero-meta hero-reveal" style="--delay: 0ms;">
-            <span class="mono-label mono-strong">Vijayapura, India • B.E. CSE 2022–2026</span>
+            <div class="live-status-pill" id="liveStatusPill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>AVAILABLE FOR ROLES • <span id="liveIstTime">20:30</span> IST</span>
+            </div>
+            <span class="mono-pill">VIJAYAPURA, IN • B.E. CSE '26</span>
           </div>
 
           <h1 class="display-xl hero-headline hero-reveal" style="--delay: 60ms;">
             AJIT<br />
-            RATHOD.
+            RATHOD<span class="accent-dot">.</span>
           </h1>
-
-          <!-- About Me -->
           <div class="hero-about hero-reveal" style="--delay: 120ms;">
             <span class="mono-label mono-strong">About Me</span>
             <p class="hero-subtitle">
@@ -104,12 +103,23 @@
             </button>
           </div>
         </div>
-
-        <!-- Open-Canvas 3D Building Blocks -->
         <div class="hero-visual hero-reveal" style="--delay: 100ms;">
           <figure class="hero-figure">
             <div class="hero-3d-wrap" id="hero3dWrap">
+              <div class="hero-blueprint-backdrop" id="heroBlueprintBackdrop" aria-hidden="true">
+                <svg class="blueprint-svg" viewBox="0 0 500 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle class="blueprint-orbit" cx="250" cy="220" r="158" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
+                  <circle cx="250" cy="220" r="112" stroke="currentColor" stroke-width="0.75" opacity="0.45" />
+                  <path d="M22 12V32M12 22H32" stroke="currentColor" stroke-width="1.2" />
+                  <path d="M478 12V32M468 22H488" stroke="currentColor" stroke-width="1.2" />
+                  <path d="M22 408V428M12 418H32" stroke="currentColor" stroke-width="1.2" />
+                  <path d="M478 408V428M468 418H488" stroke="currentColor" stroke-width="1.2" />
+                </svg>
+                <span class="blueprint-tag blueprint-tag--tl">SYS.ARCH // 01</span>
+                <span class="blueprint-tag blueprint-tag--br">3NF • ACID</span>
+              </div>
               <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-label="Interactive 3D blocks representing Java, MySQL, JDBC, REST, SQL, and DSA"></canvas>
+              <div class="hero-3d-tooltip" id="hero3dTooltip" aria-hidden="true"></div>
             </div>
             <figcaption class="hero-caption">
               <span class="mono-label">Click any shape or drag to rotate</span>
@@ -122,8 +132,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Projects Section (Left & Right Expanding Cards) -->
     <section class="section-canvas" id="work">
       <div class="container">
         <div class="section-header reveal-block">
@@ -135,7 +143,6 @@
         </div>
 
         <div class="dev-projects-stack">
-          <!-- Project 01: Expands from Left -->
           <article class="dev-project-card reveal-block reveal-from-left">
             <div class="dev-project-info">
               <div class="dev-project-head">
@@ -173,14 +180,17 @@
                 <div class="dev-tabs" role="tablist" aria-label="Inventory System Details">
                   <button type="button" class="dev-tab is-active" data-console-tab="stack" role="tab" aria-selected="true">Stack &amp; DB</button>
                   <button type="button" class="dev-tab" data-console-tab="flow" role="tab" aria-selected="false">API &amp; Reports</button>
+                  <button type="button" class="dev-tab" data-console-tab="query" role="tab" aria-selected="false">Live Query</button>
                 </div>
-                <button type="button" class="copy-code-btn" data-copy-console="inventory">Copy</button>
+                <div class="dev-console-actions">
+                  <button type="button" class="run-query-btn" data-run-query="inventory" hidden>▶ Run Query</button>
+                  <button type="button" class="copy-code-btn" data-copy-console="inventory">Copy</button>
+                </div>
               </div>
               <pre class="dev-code"><code class="dev-code-target"></code></pre>
+              <div class="query-result-panel" hidden></div>
             </div>
           </article>
-
-          <!-- Project 02: Expands from Right -->
           <article class="dev-project-card reveal-block reveal-from-right">
             <div class="dev-project-info">
               <div class="dev-project-head">
@@ -218,17 +228,20 @@
                 <div class="dev-tabs" role="tablist" aria-label="Library System Details">
                   <button type="button" class="dev-tab is-active" data-console-tab="stack" role="tab" aria-selected="true">Stack &amp; DB</button>
                   <button type="button" class="dev-tab" data-console-tab="flow" role="tab" aria-selected="false">API &amp; Reports</button>
+                  <button type="button" class="dev-tab" data-console-tab="query" role="tab" aria-selected="false">Live Query</button>
                 </div>
-                <button type="button" class="copy-code-btn" data-copy-console="library">Copy</button>
+                <div class="dev-console-actions">
+                  <button type="button" class="run-query-btn" data-run-query="library" hidden>▶ Run Query</button>
+                  <button type="button" class="copy-code-btn" data-copy-console="library">Copy</button>
+                </div>
               </div>
               <pre class="dev-code"><code class="dev-code-target"></code></pre>
+              <div class="query-result-panel" hidden></div>
             </div>
           </article>
         </div>
       </div>
     </section>
-
-    <!-- Technical Skills Section -->
     <section class="top-arc-dark" id="skills">
       <div class="container">
         <div class="section-header reveal-block">
@@ -245,129 +258,120 @@
         <div class="skills-list">
           <div class="skill-row reveal-block">
             <div class="skill-category">
+              <span class="mono-label mono-label--light skill-cat-index">01 / CORE</span>
               <h3 class="heading-sm text-white">Languages</h3>
+              <p class="mono-label mono-label--light skill-cat-sub">Object-oriented design &amp; relational querying</p>
             </div>
             <div class="skill-pills">
-              <span class="skill-pill skill-pill--mint">Java (Core, OOP, Collections, Exception Handling)</span>
-              <span class="skill-pill skill-pill--mint">SQL</span>
+              <span class="skill-pill skill-pill--mint" data-skill-group="java">Java (Core, OOP, Collections, Exception Handling)</span>
+              <span class="skill-pill skill-pill--mint" data-skill-group="db">SQL</span>
             </div>
           </div>
 
           <div class="skill-row reveal-block">
             <div class="skill-category">
+              <span class="mono-label mono-label--light skill-cat-index">02 / DATA</span>
               <h3 class="heading-sm text-white">Databases</h3>
+              <p class="mono-label mono-label--light skill-cat-sub">3NF schema modeling, indexing &amp; ACID safety</p>
             </div>
             <div class="skill-pills">
-              <span class="skill-pill skill-pill--mint">MySQL</span>
-              <span class="skill-pill">Joins</span>
-              <span class="skill-pill">Indexing</span>
-              <span class="skill-pill">Normalization</span>
-              <span class="skill-pill">Transactions</span>
-              <span class="skill-pill">Stored Procedures</span>
-              <span class="skill-pill">Triggers</span>
+              <span class="skill-pill skill-pill--mint" data-skill-group="db">MySQL</span>
+              <span class="skill-pill" data-skill-group="db">Joins</span>
+              <span class="skill-pill" data-skill-group="db">Indexing</span>
+              <span class="skill-pill" data-skill-group="db">Normalization</span>
+              <span class="skill-pill" data-skill-group="db">Transactions</span>
+              <span class="skill-pill" data-skill-group="db">Stored Procedures</span>
+              <span class="skill-pill" data-skill-group="db">Triggers</span>
             </div>
           </div>
 
           <div class="skill-row reveal-block">
             <div class="skill-category">
+              <span class="mono-label mono-label--light skill-cat-index">03 / THEORY</span>
               <h3 class="heading-sm text-white">Concepts</h3>
+              <p class="mono-label mono-label--light skill-cat-sub">Algorithmic efficiency &amp; core CS foundations</p>
             </div>
             <div class="skill-pills">
-              <span class="skill-pill skill-pill--mint">Data Structures &amp; Algorithms</span>
-              <span class="skill-pill">DBMS</span>
-              <span class="skill-pill">OOP</span>
-              <span class="skill-pill">Operating Systems</span>
-              <span class="skill-pill">Computer Networks</span>
+              <span class="skill-pill skill-pill--mint" data-skill-group="cs">Data Structures &amp; Algorithms</span>
+              <span class="skill-pill" data-skill-group="db">DBMS</span>
+              <span class="skill-pill" data-skill-group="java">OOP</span>
+              <span class="skill-pill" data-skill-group="cs">Operating Systems</span>
+              <span class="skill-pill" data-skill-group="cs">Computer Networks</span>
             </div>
           </div>
 
           <div class="skill-row reveal-block">
             <div class="skill-category">
+              <span class="mono-label mono-label--light skill-cat-index">04 / WORKFLOW</span>
               <h3 class="heading-sm text-white">Web Basics &amp; Tools</h3>
+              <p class="mono-label mono-label--light skill-cat-sub">API testing, version control &amp; frontend basics</p>
             </div>
             <div class="skill-pills">
-              <span class="skill-pill">HTML5</span>
-              <span class="skill-pill">CSS3</span>
-              <span class="skill-pill">JavaScript</span>
-              <span class="skill-pill skill-pill--mint">Git &amp; GitHub</span>
-              <span class="skill-pill">Postman</span>
-              <span class="skill-pill">VS Code</span>
+              <span class="skill-pill" data-skill-group="api">HTML5</span>
+              <span class="skill-pill" data-skill-group="api">CSS3</span>
+              <span class="skill-pill" data-skill-group="api">JavaScript</span>
+              <span class="skill-pill skill-pill--mint" data-skill-group="tools">Git &amp; GitHub</span>
+              <span class="skill-pill" data-skill-group="api">Postman</span>
+              <span class="skill-pill" data-skill-group="tools">VS Code</span>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Experience Section -->
     <section class="top-arc-white" id="experience">
       <div class="container">
         <div class="section-header reveal-block">
           <div>
-            <span class="mono-label">Practical Work</span>
+            <span class="mono-label">Internship</span>
             <h2 class="display-md">EXPERIENCE</h2>
           </div>
-          <span class="mono-label">Java &amp; Database Engineering</span>
+          <span class="mono-label">Full Stack Java Development</span>
         </div>
 
-        <div class="experience-list">
-          <article class="exp-row reveal-block">
-            <div class="exp-meta">
-              <span class="mint-tag">2022 – 2026</span>
-              <span class="mono-label">Java + MySQL</span>
+        <div class="edu-panel-wrap exp-panel-wrap reveal-block">
+          <div class="edu-panel">
+            <div class="editorial-row">
+              <div class="editorial-index">
+                <span class="mono-label mono-strong">TAP Academy</span>
+                <span class="mint-tag">Internship</span>
+              </div>
+              <div class="editorial-main">
+                <h3 class="heading-sm">Full Stack Java Development Intern</h3>
+                <p class="row-desc">
+                  Completed hands-on internship training in Core Java (OOP, Collections, Exception Handling), Java JDBC, MySQL relational queries, and web basics (HTML5, CSS3, JavaScript).
+                </p>
+              </div>
+              <div class="editorial-meta">
+                <div class="inline-tags">
+                  <span class="mono-pill">Core Java</span>
+                  <span class="mono-pill">JDBC</span>
+                  <span class="mono-pill">MySQL</span>
+                  <span class="mono-pill">Web Basics</span>
+                </div>
+              </div>
             </div>
-            <div class="exp-main">
-              <h3 class="heading-sm">Database-Driven Java Application Development</h3>
-              <p class="row-desc">
-                Built multi-table normalized applications using Java JDBC and <code>PreparedStatement</code> with 3NF schema design, transaction handling (<code>commit/rollback</code>), indexed query optimization (~60% faster lookups), and Postman-tested REST API endpoints.
-              </p>
-            </div>
-            <div class="exp-tags">
-              <span class="mono-pill">JDBC</span>
-              <span class="mono-pill">MySQL</span>
-              <span class="mono-pill">Postman</span>
-            </div>
-          </article>
-
-          <article class="exp-row reveal-block">
-            <div class="exp-meta">
-              <span class="mint-tag">Practice</span>
-              <span class="mono-label">Ongoing</span>
-            </div>
-            <div class="exp-main">
-              <h3 class="heading-sm">Data Structures, Algorithms &amp; SQL Query Tuning</h3>
-              <p class="row-desc">
-                Strengthening problem-solving through Data Structures &amp; Algorithms in Core Java alongside MySQL query tuning, multi-table joins, indexing, stored procedures, and triggers.
-              </p>
-            </div>
-            <div class="exp-tags">
-              <span class="mono-pill">DSA</span>
-              <span class="mono-pill">Indexing</span>
-              <span class="mono-pill">SQL</span>
-            </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
-
-    <!-- Education Tab Section -->
+    <div class="tech-ticker" aria-hidden="true">
+      <div class="tech-ticker-track">
+        <span class="tech-ticker-item">CORE JAVA • JDBC • 3NF NORMALIZATION • B-TREE INDEXING • REST APIS • ACID TRANSACTIONS • POSTMAN • DATA STRUCTURES •</span>
+        <span class="tech-ticker-item">CORE JAVA • JDBC • 3NF NORMALIZATION • B-TREE INDEXING • REST APIS • ACID TRANSACTIONS • POSTMAN • DATA STRUCTURES •</span>
+      </div>
+    </div>
     <section class="section-canvas" id="education">
       <div class="container">
         <div class="section-header reveal-block">
           <div>
-            <span class="mono-label">Academics &amp; Training</span>
+            <span class="mono-label">Academics</span>
             <h2 class="display-md">EDUCATION</h2>
           </div>
 
-          <div class="edu-tabs" id="eduTabs" role="tablist" aria-label="Education categories">
-            <span class="edu-slider" id="eduSlider" aria-hidden="true"></span>
-            <button type="button" class="edu-tab is-active" data-edu-tab="degree" role="tab" aria-selected="true">Degree</button>
-            <button type="button" class="edu-tab" data-edu-tab="training" role="tab" aria-selected="false">Training</button>
-            <button type="button" class="edu-tab" data-edu-tab="coursework" role="tab" aria-selected="false">Coursework</button>
-          </div>
+          <span class="mono-label">B.E. Computer Science</span>
         </div>
 
         <div class="edu-panel-wrap reveal-block" id="eduPanelWrap">
-          <!-- Degree Tab Panel -->
           <div class="edu-panel" data-edu-panel="degree">
             <div class="editorial-row">
               <div class="editorial-index">
@@ -388,76 +392,9 @@
               </div>
             </div>
           </div>
-
-          <!-- Training Tab Panel -->
-          <div class="edu-panel" data-edu-panel="training" hidden>
-            <div class="editorial-row">
-              <div class="editorial-index">
-                <span class="mono-label mono-strong">Training 01</span>
-                <span class="mint-tag">TAP Academy</span>
-              </div>
-              <div class="editorial-main">
-                <h3 class="heading-sm">Full Stack Java Development</h3>
-                <p class="row-desc">
-                  Core Java, OOP, Collections, Exception Handling, JDBC, MySQL, and web basics (HTML5, CSS3, JavaScript).
-                </p>
-              </div>
-              <div class="editorial-meta">
-                <div class="inline-tags">
-                  <span class="mono-pill">Java</span>
-                  <span class="mono-pill">Full Stack</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="editorial-row">
-              <div class="editorial-index">
-                <span class="mono-label mono-strong">Training 02</span>
-                <span class="mint-tag">SQLBolt / HackerRank</span>
-              </div>
-              <div class="editorial-main">
-                <h3 class="heading-sm">SQL — SQLBolt, HackerRank (MySQL)</h3>
-                <p class="row-desc">
-                  Hands-on relational SQL queries, joins, indexing, aggregations, and schema design practice.
-                </p>
-              </div>
-              <div class="editorial-meta">
-                <div class="inline-tags">
-                  <span class="mono-pill">MySQL</span>
-                  <span class="mono-pill">SQL</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Coursework Tab Panel -->
-          <div class="edu-panel" data-edu-panel="coursework" hidden>
-            <div class="editorial-row">
-              <div class="editorial-index">
-                <span class="mono-label mono-strong">Core Subjects</span>
-                <span class="mint-tag">Computer Science</span>
-              </div>
-              <div class="editorial-main">
-                <h3 class="heading-sm">Data Structures &amp; Algorithms, DBMS, OOP, OS, Computer Networks</h3>
-                <p class="row-desc">
-                  Academic foundations in algorithmic problem solving, database normalization &amp; transactions, operating systems, and networking.
-                </p>
-              </div>
-              <div class="editorial-meta">
-                <div class="inline-tags">
-                  <span class="mono-pill">DSA</span>
-                  <span class="mono-pill">DBMS</span>
-                  <span class="mono-pill">OS</span>
-                  <span class="mono-pill">CN</span>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
-
-    <!-- Resume Section -->
     <section class="section-canvas section-resume" id="resume">
       <div class="container">
         <div class="section-header reveal-block">
@@ -474,10 +411,25 @@
               <span class="mint-tag">PDF • 1 Page</span>
             </div>
             <h3 class="heading-sm">Ajit Rathod — Resume</h3>
-            <p class="row-desc">
-              B.E. Computer Science (2022–2026), Inventory &amp; Library Management Systems, Java, JDBC, MySQL, REST APIs, and TAP Academy / SQLBolt training.
-            </p>
           </div>
+
+          <button type="button" class="resume-doc-preview" id="resumeDocPreviewBtn" aria-label="Preview Resume in Fullscreen">
+            <span class="doc-mini-head">
+              <span class="doc-mini-badge">AR</span>
+              <span class="doc-mini-line doc-mini-line--short"></span>
+            </span>
+            <span class="doc-mini-section">
+              <span class="doc-mini-line doc-mini-line--mid"></span>
+              <span class="doc-mini-line"></span>
+              <span class="doc-mini-line"></span>
+            </span>
+            <span class="doc-mini-section">
+              <span class="doc-mini-line doc-mini-line--mid"></span>
+              <span class="doc-mini-line"></span>
+              <span class="doc-mini-line doc-mini-line--short"></span>
+            </span>
+            <span class="doc-mini-footer">PDF</span>
+          </button>
 
           <div class="resume-bar-actions">
             <button type="button" class="btn btn-dark" id="openResumeFullscreenBtn">
@@ -493,8 +445,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Contact Section -->
     <section class="contact-section" id="contact">
       <div class="container">
         <div class="contact-card reveal-block">
@@ -505,7 +455,7 @@
             </div>
             <h2 class="display-lg text-white">
               GET IN<br />
-              TOUCH.
+              TOUCH<span class="accent-dot">.</span>
             </h2>
             <p class="text-smoke contact-copy">
               Available for Software Engineer, Java Developer, and MySQL Backend roles. Reach out via email, phone, or LinkedIn.
@@ -555,9 +505,7 @@
       </div>
     </section>
   </main>
-
-  <!-- Footer with Giant Bottom Watermark Name (TAP Academy Reference Style) -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="siteFooter">
     <div class="container footer-inner">
       <span class="mono-label">Ajit Rathod • Vijayapura, India</span>
       <div class="footer-right">
@@ -567,10 +515,8 @@
       </div>
     </div>
 
-    <div class="footer-watermark" aria-hidden="true">AJIT RATHOD</div>
+    <div class="footer-watermark" id="footerWatermark" aria-hidden="true">AJIT RATHOD</div>
   </footer>
-
-  <!-- 3D Shape Skill Detail Popup Modal -->
   <div class="skill-modal-backdrop" id="skillModal" hidden role="dialog" aria-modal="true" aria-labelledby="skillModalTitle">
     <div class="skill-modal-card">
       <div class="skill-modal-head">
@@ -597,8 +543,6 @@
       <div class="skill-modal-switcher" id="skillModalSwitcher" aria-label="Switch skill block"></div>
     </div>
   </div>
-
-  <!-- Fullscreen Resume PDF Overlay (Opens only when user clicks View in Fullscreen) -->
   <div class="pdf-fullscreen-modal" id="resumeFullscreenModal" hidden role="dialog" aria-modal="true" aria-label="Resume PDF Fullscreen Viewer">
     <div class="pdf-modal-topbar">
       <div class="pdf-file-meta">
@@ -635,8 +579,6 @@
           </a>
         </div>
       </object>
-
-      <!-- Mobile-Guaranteed Resume Summary Sheet inside Fullscreen View -->
       <div class="pdf-summary-fallback pdf-summary-fallback--mobile">
         <span class="mint-tag">Resume Summary • 1 Page</span>
         <h3 class="heading-sm text-white">Ajit Rathod — Java Full Stack Developer</h3>
@@ -663,11 +605,8 @@
       </div>
     </div>
   </div>
-
-  <!-- Unified Floating Toast -->
+  <div class="section-tracker" id="sectionTracker" aria-hidden="true">01 / 06 • INTRO</div>
   <div class="global-toast" id="globalToast" role="status" aria-live="polite" aria-atomic="true"></div>
-
-  <!-- Three.js r147 UMD build for smooth beveled 3D blocks + offline Canvas2D fallback in script.js -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
   <script src="script.js"></script>
 </body>

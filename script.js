@@ -1,8 +1,4 @@
 'use strict';
-
-/**
- * Resume-Verified Skill Details for Interactive 3D Shapes Popup
- */
 const SKILL_DETAILS = {
   JAVA: {
     category: 'Programming Language',
@@ -143,10 +139,6 @@ function closeSkillModal() {
     }
   }, 280);
 }
-
-/**
- * Resume-Verified Implementation Specs for Ajit's Projects
- */
 const PROJECT_SNIPPETS = {
   inventory: {
     stack: `Inventory Management System
@@ -161,7 +153,13 @@ Database & Transactions:
 - REST API endpoints for products and orders
 - Request/response flows tested using Postman
 - Low-stock alerts
-- Sales reports using GROUP BY, JOINs, and aggregate queries`
+- Sales reports using GROUP BY, JOINs, and aggregate queries`,
+    query: `SELECT p.sku, p.name, SUM(oi.qty) AS units_sold
+FROM products p
+JOIN order_items oi ON p.id = oi.product_id
+GROUP BY p.id
+ORDER BY units_sold DESC
+LIMIT 3;`
   },
   library: {
     stack: `Library Management System
@@ -175,19 +173,44 @@ Database & Integrity:
     flow: `REST APIs & Reports:
 - REST endpoints for book search and issue operations
 - JSON responses validated with Postman
-- Most-issued books and defaulters reports using JOINs & GROUP BY`
+- Most-issued books and defaulters reports using JOINs & GROUP BY`,
+    query: `SELECT m.name, b.title, DATEDIFF(CURDATE(), l.due_date) * 5 AS fine_inr
+FROM loans l
+JOIN members m ON l.member_id = m.id
+JOIN books b ON l.book_id = b.id
+WHERE l.return_date IS NULL AND l.due_date < CURDATE();`
   }
 };
 
-/**
- * Rounded 3D Building Blocks Scene (Three.js + Canvas2D Fallback)
- */
+const QUERY_RESULTS = {
+  inventory: {
+    badge: '3 rows in 0.004s • Using Index (idx_order_product)',
+    columns: ['sku', 'name', 'units_sold'],
+    rows: [
+      ['SKU-104', 'Mechanical Keyboard', '142'],
+      ['SKU-209', 'USB-C Hub 7-in-1', '118'],
+      ['SKU-087', '27" Monitor Arm', '94']
+    ]
+  },
+  library: {
+    badge: '3 rows in 0.004s • Using Index (idx_loan_due_date)',
+    columns: ['name', 'title', 'fine_inr'],
+    rows: [
+      ['Rohan Kulkarni', 'Effective Java', '25'],
+      ['Sneha Patil', 'Database Internals', '15'],
+      ['Vikram Joshi', 'Clean Code', '10']
+    ]
+  }
+};
 function initHero3DScene() {
   const wrap = document.getElementById('hero3dWrap');
   const canvas = document.getElementById('hero3dCanvas');
+  const tooltip = document.getElementById('hero3dTooltip');
   const replayBtn = document.getElementById('replayBuildBtn');
   const explodeBtn = document.getElementById('toggleExplodeBtn');
   if (!wrap || !canvas) return;
+
+  window.update3DTheme = () => {};
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -200,10 +223,10 @@ function initHero3DScene() {
       topLabel: 'DB',
       size: [1.46, 0.78, 1.22],
       radius: 0.16,
-      color: 0xffffff,
+      color: 0xf2efe9,
       textColor: '#111111',
-      accentColor: '#111111',
-      roughness: 0.48,
+      accentColor: '#4caf50',
+      roughness: 0.42,
       metalness: 0.04,
       stackedPos: [-0.70, -0.82, 0.10],
       explodedPos: [-0.96, -0.94, 0.36],
@@ -220,11 +243,11 @@ function initHero3DScene() {
       topLabel: 'OOP',
       size: [1.18, 1.04, 1.18],
       radius: 0.22,
-      color: 0x0b0c0e,
-      textColor: '#ffffff',
-      accentColor: '#c6fabd',
-      roughness: 0.40,
-      metalness: 0.22,
+      color: 0x9be894,
+      textColor: '#0c0d10',
+      accentColor: '#0c0d10',
+      roughness: 0.36,
+      metalness: 0.10,
       stackedPos: [0.66, -0.76, -0.08],
       explodedPos: [0.94, -0.88, -0.26],
       entryOffset: [1.55, -0.35, -0.45],
@@ -238,11 +261,11 @@ function initHero3DScene() {
       sub: 'ACID • TXN',
       size: [1.18, 1.06, 0.92],
       radius: 0.14,
-      color: 0xb8895a,
-      textColor: '#111111',
-      accentColor: '#111111',
-      roughness: 0.52,
-      metalness: 0.05,
+      color: 0x8e9299,
+      textColor: '#0c0d10',
+      accentColor: '#0c0d10',
+      roughness: 0.34,
+      metalness: 0.24,
       stackedPos: [-0.42, 0.06, 0.16],
       explodedPos: [-0.82, 0.16, 0.44],
       entryOffset: [-1.55, 0.25, 0.45],
@@ -256,11 +279,11 @@ function initHero3DScene() {
       sub: 'API • JSON',
       size: [1.36, 0.72, 0.88],
       radius: 0.16,
-      color: 0x9be894,
-      textColor: '#111111',
-      accentColor: '#111111',
-      roughness: 0.40,
-      metalness: 0.06,
+      color: 0x14161b,
+      textColor: '#ffffff',
+      accentColor: '#c6fabd',
+      roughness: 0.38,
+      metalness: 0.16,
       stackedPos: [0.74, 0.08, 0.02],
       explodedPos: [0.98, 0.20, 0.26],
       entryOffset: [1.45, 0.95, 0.30],
@@ -274,11 +297,11 @@ function initHero3DScene() {
       sub: 'ALGO',
       size: [1.08, 1.02, 0.86],
       radius: 0.14,
-      color: 0x24262b,
+      color: 0x262932,
       textColor: '#ffffff',
-      accentColor: '#f7e800',
-      roughness: 0.34,
-      metalness: 0.48,
+      accentColor: '#c6fabd',
+      roughness: 0.36,
+      metalness: 0.28,
       stackedPos: [-0.10, 0.88, 0.02],
       explodedPos: [-0.36, 1.08, -0.20],
       entryOffset: [-1.15, 1.35, -0.40],
@@ -292,11 +315,11 @@ function initHero3DScene() {
       sub: 'INDEX',
       size: [0.88, 0.88, 0.54],
       radius: 0.14,
-      color: 0xf2dc00,
+      color: 0xd8d3c8,
       textColor: '#111111',
       accentColor: '#111111',
-      roughness: 0.28,
-      metalness: 0.20,
+      roughness: 0.44,
+      metalness: 0.06,
       stackedPos: [0.74, 0.86, 0.22],
       explodedPos: [0.98, 1.06, 0.46],
       entryOffset: [0.55, 1.25, 1.55],
@@ -320,7 +343,7 @@ function initHero3DScene() {
     resize2D();
     window.addEventListener('resize', resize2D);
 
-    const colors2D = ['#ffffff', '#0b0c0e', '#b8895a', '#9be894', '#24262b', '#f2dc00'];
+    const colors2D = ['#f2efe9', '#9be894', '#8e9299', '#14161b', '#262932', '#d8d3c8'];
     const labels2D = ['MYSQL', 'JAVA', 'JDBC', 'REST', 'DSA', 'SQL'];
 
     function drawRoundedBox(x, y, w, h, r, fill, text, textCol) {
@@ -346,6 +369,19 @@ function initHero3DScene() {
 
     let pointerDown2D = { x: 0, y: 0 };
     const hitBoxes2D = [];
+
+    function findHit2D(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+      for (let i = hitBoxes2D.length - 1; i >= 0; i -= 1) {
+        const box = hitBoxes2D[i];
+        if (px >= box.x && px <= box.x + box.w && py >= box.y && py <= box.y + box.h) {
+          return box.label;
+        }
+      }
+      return null;
+    }
 
     function render2D() {
       const w = wrap.clientWidth;
@@ -373,7 +409,7 @@ function initHero3DScene() {
         const bh = (i === 5 ? 68 : 74) * fit;
         const bx = cx + ox - bw / 2;
         const by = cy + oy + bob - bh / 2;
-        const tc = i === 1 || i === 4 ? '#ffffff' : '#111111';
+        const tc = i === 3 || i === 4 ? '#ffffff' : '#0c0d10';
         drawRoundedBox(bx, by, bw, bh, 16 * fit, colors2D[i], labels2D[i], tc);
         hitBoxes2D.push({ label: labels2D[i], x: bx, y: by, w: bw, h: bh });
       });
@@ -385,18 +421,34 @@ function initHero3DScene() {
       pointerDown2D = { x: e.clientX, y: e.clientY };
     });
 
-    canvas.addEventListener('pointerup', (e) => {
-      if (Math.hypot(e.clientX - pointerDown2D.x, e.clientY - pointerDown2D.y) > 8) return;
-      const rect = canvas.getBoundingClientRect();
-      const px = e.clientX - rect.left;
-      const py = e.clientY - rect.top;
-      for (let i = hitBoxes2D.length - 1; i >= 0; i -= 1) {
-        const box = hitBoxes2D[i];
-        if (px >= box.x && px <= box.x + box.w && py >= box.y && py <= box.y + box.h) {
-          openSkillModal(box.label);
-          break;
+    canvas.addEventListener('pointermove', (e) => {
+      const hitLabel = findHit2D(e.clientX, e.clientY);
+      wrap.style.cursor = hitLabel ? 'pointer' : 'grab';
+      if (tooltip) {
+        if (hitLabel && e.pointerType !== 'touch') {
+          const rect = wrap.getBoundingClientRect();
+          tooltip.textContent = `Inspect ${hitLabel} ↗`;
+          const pillW = tooltip.offsetWidth || 148;
+          const pillH = tooltip.offsetHeight || 28;
+          const tx = Math.max(8, Math.min(rect.width - pillW - 8, e.clientX - rect.left + 16));
+          const ty = Math.max(8, Math.min(rect.height - pillH - 8, e.clientY - rect.top - pillH - 12));
+          tooltip.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(1)`;
+          tooltip.classList.add('is-visible');
+        } else {
+          tooltip.classList.remove('is-visible');
         }
       }
+    });
+
+    canvas.addEventListener('pointerleave', () => {
+      wrap.style.cursor = 'grab';
+      if (tooltip) tooltip.classList.remove('is-visible');
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      if (Math.hypot(e.clientX - pointerDown2D.x, e.clientY - pointerDown2D.y) > 8) return;
+      const hitLabel = findHit2D(e.clientX, e.clientY);
+      if (hitLabel) openSkillModal(hitLabel);
     });
 
     if (explodeBtn) {
@@ -468,6 +520,20 @@ function initHero3DScene() {
   shadowPlane.position.y = -1.78;
   shadowPlane.receiveShadow = true;
   scene.add(shadowPlane);
+
+  window.update3DTheme = (isDark) => {
+    if (isDark) {
+      rimLight.color.setHex(0xb8f2b0);
+      rimLight.intensity = 1.15;
+      fillLight.intensity = 0.72;
+      shadowPlane.material.opacity = 0.2;
+    } else {
+      rimLight.color.setHex(0xffffff);
+      rimLight.intensity = 0.62;
+      fillLight.intensity = 0.52;
+      shadowPlane.material.opacity = 0.065;
+    }
+  };
 
   function createPolygonShape(sides, outerR, cornerRound) {
     const pts = [];
@@ -557,38 +623,38 @@ function initHero3DScene() {
 
   function createFaceDecalTexture(label, sub, textColor, accentColor, compact = false) {
     const texCanvas = document.createElement('canvas');
-    texCanvas.width = 512;
-    texCanvas.height = 360;
+    texCanvas.width = 1024;
+    texCanvas.height = 720;
     const c = texCanvas.getContext('2d');
     c.clearRect(0, 0, texCanvas.width, texCanvas.height);
 
     if (compact) {
       c.fillStyle = textColor;
       c.globalAlpha = 0.78;
-      c.font = '700 84px "JetBrains Mono", monospace';
+      c.font = '700 168px "JetBrains Mono", monospace';
       c.textAlign = 'center';
       c.textBaseline = 'middle';
-      c.fillText(label, 256, 180);
+      c.fillText(label, 512, 360);
     } else {
       c.fillStyle = accentColor;
       c.beginPath();
-      c.arc(54, 60, 10, 0, Math.PI * 2);
+      c.arc(108, 120, 20, 0, Math.PI * 2);
       c.fill();
 
       c.fillStyle = textColor;
-      c.font = '700 104px "JetBrains Mono", monospace';
+      c.font = '700 208px "JetBrains Mono", monospace';
       c.textAlign = 'left';
       c.textBaseline = 'middle';
-      c.fillText(label, 48, 178);
+      c.fillText(label, 96, 356);
 
       c.globalAlpha = 0.72;
-      c.font = '500 34px "JetBrains Mono", monospace';
-      c.fillText(sub, 52, 278);
+      c.font = '500 68px "JetBrains Mono", monospace';
+      c.fillText(sub, 104, 556);
     }
 
     const texture = new THREE.CanvasTexture(texCanvas);
     texture.encoding = THREE.sRGBEncoding;
-    texture.anisotropy = 4;
+    texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     return texture;
   }
 
@@ -602,10 +668,12 @@ function initHero3DScene() {
     const group = new THREE.Group();
 
     const geom = createShapeGeometry(spec);
-    const mat = new THREE.MeshStandardMaterial({
+    const mat = new THREE.MeshPhysicalMaterial({
       color: spec.color,
       roughness: spec.roughness,
       metalness: spec.metalness,
+      clearcoat: 0.35,
+      clearcoatRoughness: 0.28,
       transparent: true,
       opacity: 0
     });
@@ -663,7 +731,6 @@ function initHero3DScene() {
     if (!width || !height) return;
     const aspect = width / height;
     camera.aspect = aspect;
-    // Pull camera back on narrower aspect ratios so shapes and floor shadow stay inside canvas
     camera.position.z = aspect < 1.15
       ? Math.min(10.2, 7.65 * (1.15 / Math.max(0.68, aspect)))
       : 7.65;
@@ -685,10 +752,45 @@ function initHero3DScene() {
   let prevPointer = { x: 0, y: 0 };
   let downPointer = { x: 0, y: 0 };
   let hoveredLabel = null;
+  let tooltipVisible = false;
+  let tooltipTargetX = 0;
+  let tooltipTargetY = 0;
+  let tooltipCurrentX = 0;
+  let tooltipCurrentY = 0;
 
   const raycaster = new THREE.Raycaster();
   const pointerNDC = new THREE.Vector2();
   const pickMeshes = blocks.map((b) => b.mesh);
+
+  function hideTooltip() {
+    tooltipVisible = false;
+    if (tooltip) tooltip.classList.remove('is-visible');
+  }
+
+  function updateTooltip(label, clientX, clientY) {
+    if (!tooltip || !label || isDragging) {
+      hideTooltip();
+      return;
+    }
+    const rect = wrap.getBoundingClientRect();
+    const nextText = `Inspect ${label} ↗`;
+    if (tooltip.textContent !== nextText) {
+      tooltip.textContent = nextText;
+    }
+    const pillW = tooltip.offsetWidth || 148;
+    const pillH = tooltip.offsetHeight || 28;
+    const tx = Math.max(8, Math.min(rect.width - pillW - 8, clientX - rect.left + 16));
+    const ty = Math.max(8, Math.min(rect.height - pillH - 8, clientY - rect.top - pillH - 12));
+    tooltipTargetX = tx;
+    tooltipTargetY = ty;
+    if (!tooltipVisible || prefersReducedMotion) {
+      tooltipCurrentX = tx;
+      tooltipCurrentY = ty;
+      tooltip.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(1)`;
+    }
+    tooltipVisible = true;
+    tooltip.classList.add('is-visible');
+  }
 
   function getHitSkillLabel(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
@@ -702,6 +804,7 @@ function initHero3DScene() {
 
   wrap.addEventListener('pointerdown', (e) => {
     isDragging = true;
+    hideTooltip();
     prevPointer = { x: e.clientX, y: e.clientY };
     downPointer = { x: e.clientX, y: e.clientY };
   });
@@ -720,6 +823,7 @@ function initHero3DScene() {
 
   wrap.addEventListener('pointermove', (e) => {
     if (isDragging) {
+      hideTooltip();
       const dx = e.clientX - prevPointer.x;
       const dy = e.clientY - prevPointer.y;
       targetRotY += dx * 0.008;
@@ -730,6 +834,11 @@ function initHero3DScene() {
 
     hoveredLabel = getHitSkillLabel(e.clientX, e.clientY);
     wrap.style.cursor = hoveredLabel ? 'pointer' : 'grab';
+    if (hoveredLabel && e.pointerType !== 'touch') {
+      updateTooltip(hoveredLabel, e.clientX, e.clientY);
+    } else {
+      hideTooltip();
+    }
 
     const rect = wrap.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
@@ -740,6 +849,7 @@ function initHero3DScene() {
 
   wrap.addEventListener('pointerleave', () => {
     hoveredLabel = null;
+    hideTooltip();
     wrap.style.cursor = 'grab';
     if (!isDragging) {
       targetRotY = -0.22;
@@ -761,7 +871,6 @@ function initHero3DScene() {
     });
   }
 
-  // Smooth quartic convergence curve for multi-directional 3D assembly
   function easeConverge(t) {
     if (t <= 0) return 0;
     if (t >= 1) return 1;
@@ -785,6 +894,12 @@ function initHero3DScene() {
     cluster.rotation.x = currentRotX;
     cluster.position.y = scrollNorm * 0.18;
 
+    if (tooltip && tooltipVisible && !prefersReducedMotion) {
+      tooltipCurrentX += (tooltipTargetX - tooltipCurrentX) * 0.22;
+      tooltipCurrentY += (tooltipTargetY - tooltipCurrentY) * 0.22;
+      tooltip.style.transform = `translate3d(${tooltipCurrentX.toFixed(1)}px, ${tooltipCurrentY.toFixed(1)}px, 0) scale(1)`;
+    }
+
     blocks.forEach((block) => {
       const { group, mat, plateMats, spec, phase } = block;
       const entryDuration = 0.85;
@@ -798,7 +913,6 @@ function initHero3DScene() {
       const ty = THREE.MathUtils.lerp(spec.stackedPos[1], spec.explodedPos[1], explodeProgress);
       const tz = THREE.MathUtils.lerp(spec.stackedPos[2], spec.explodedPos[2], explodeProgress);
 
-      // Fly in smoothly from each shape's unique 3D vector
       const px = tx + remain * spec.entryOffset[0];
       const py = ty + remain * spec.entryOffset[1];
       const pz = tz + remain * spec.entryOffset[2];
@@ -835,8 +949,24 @@ function initHero3DScene() {
 
 document.addEventListener('DOMContentLoaded', () => {
   initHero3DScene();
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
 
-  // Unified Floating Toast Helper
+  const liveIstTimeEl = document.getElementById('liveIstTime');
+  if (liveIstTimeEl) {
+    const istFormatter = new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    });
+    const updateIstClock = () => {
+      liveIstTimeEl.textContent = istFormatter.format(new Date());
+    };
+    updateIstClock();
+    setInterval(updateIstClock, 1000);
+  }
+
   const globalToast = document.getElementById('globalToast');
   let toastTimer = null;
   function showToast(message) {
@@ -849,22 +979,165 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 2200);
   }
 
-  // Header Frosted Scroll Separation
   const siteHeader = document.getElementById('top');
-  function updateHeaderScrollState() {
-    if (!siteHeader) return;
-    siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
-  }
-  updateHeaderScrollState();
-  window.addEventListener('scroll', updateHeaderScrollState, { passive: true });
+  const scrollProgressBar = document.getElementById('scrollProgressBar');
+  const sectionTracker = document.getElementById('sectionTracker');
+  const siteFooter = document.getElementById('siteFooter');
+  const footerWatermark = document.getElementById('footerWatermark');
 
-  // Project Consoles (Stack & DB / API & Reports tabs)
+  const TRACKED_SECTIONS = [
+    { id: 'hero', label: '01 / 06 • INTRO' },
+    { id: 'work', label: '02 / 06 • PROJECTS' },
+    { id: 'skills', label: '03 / 06 • SKILLS' },
+    { id: 'experience', label: '04 / 06 • EXPERIENCE' },
+    { id: 'education', label: '05 / 06 • EDUCATION' },
+    { id: 'contact', label: '06 / 06 • CONTACT' }
+  ].map((item) => ({ ...item, el: document.getElementById(item.id) })).filter((item) => item.el);
+
+  let scrollTicking = false;
+  let lastTrackerText = '';
+
+  function updateScrollEffects() {
+    scrollTicking = false;
+    const scrollY = window.scrollY;
+
+    if (siteHeader) {
+      siteHeader.classList.toggle('is-scrolled', scrollY > 12);
+    }
+
+    if (scrollProgressBar) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.max(0, Math.min(1, scrollY / maxScroll));
+      scrollProgressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+
+    if (sectionTracker && TRACKED_SECTIONS.length > 0) {
+      let nextLabel = TRACKED_SECTIONS[0].label;
+      if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40) {
+        nextLabel = TRACKED_SECTIONS[TRACKED_SECTIONS.length - 1].label;
+      } else {
+        const threshold = window.innerHeight * 0.42;
+        for (let i = 0; i < TRACKED_SECTIONS.length; i += 1) {
+          if (TRACKED_SECTIONS[i].el.getBoundingClientRect().top <= threshold) {
+            nextLabel = TRACKED_SECTIONS[i].label;
+          }
+        }
+      }
+      if (nextLabel !== lastTrackerText) {
+        lastTrackerText = nextLabel;
+        sectionTracker.textContent = nextLabel;
+      }
+    }
+
+    if (siteFooter && footerWatermark) {
+      if (prefersReducedMotion) {
+        footerWatermark.style.setProperty('--wm-y', '0%');
+      } else {
+        const footerRect = siteFooter.getBoundingClientRect();
+        const visibleRatio = Math.max(
+          0,
+          Math.min(1, (window.innerHeight - footerRect.top) / Math.max(120, footerRect.height))
+        );
+        const shiftPct = (1 - visibleRatio) * 24;
+        footerWatermark.style.setProperty('--wm-y', `${shiftPct.toFixed(2)}%`);
+      }
+    }
+  }
+
+  function requestScrollUpdate() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateScrollEffects);
+    }
+  }
+
+  updateScrollEffects();
+  window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+  window.addEventListener('resize', requestScrollUpdate, { passive: true });
+
+  if (siteFooter && footerWatermark && hasFinePointer && !prefersReducedMotion) {
+    siteFooter.addEventListener('pointermove', (e) => {
+      const wmRect = footerWatermark.getBoundingClientRect();
+      footerWatermark.style.setProperty('--mx', `${(e.clientX - wmRect.left).toFixed(1)}px`);
+      footerWatermark.style.setProperty('--my', `${(e.clientY - wmRect.top).toFixed(1)}px`);
+      siteFooter.classList.add('is-spotlight');
+    });
+
+    siteFooter.addEventListener('pointerleave', () => {
+      siteFooter.classList.remove('is-spotlight');
+    });
+  }
+
+  document.querySelectorAll('.btn-dark, .btn-mint, .voltage-email').forEach((el) => {
+    el.classList.add('magnetic-btn');
+    if (!hasFinePointer || prefersReducedMotion) return;
+
+    el.addEventListener('pointermove', (e) => {
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const relX = (e.clientX - rect.left) / rect.width - 0.5;
+      const relY = (e.clientY - rect.top) / rect.height - 0.5;
+      const dx = Math.max(-4, Math.min(4, relX * 8));
+      const dy = Math.max(-4, Math.min(4, relY * 8));
+      el.style.setProperty('--mag-x', `${dx.toFixed(2)}px`);
+      el.style.setProperty('--mag-y', `${dy.toFixed(2)}px`);
+    });
+
+    el.addEventListener('pointerleave', () => {
+      el.style.removeProperty('--mag-x');
+      el.style.removeProperty('--mag-y');
+    });
+  });
+
+  const skillsList = document.querySelector('#skills .skills-list');
+  if (skillsList) {
+    const skillPills = Array.from(skillsList.querySelectorAll('.skill-pill[data-skill-group]'));
+    const clearSkillHighlight = () => {
+      skillPills.forEach((pill) => {
+        pill.classList.remove('is-highlighted', 'is-dimmed');
+      });
+    };
+
+    skillPills.forEach((pill) => {
+      pill.addEventListener('mouseenter', () => {
+        const group = pill.dataset.skillGroup;
+        skillPills.forEach((other) => {
+          const isMatch = other.dataset.skillGroup === group;
+          other.classList.toggle('is-highlighted', isMatch);
+          other.classList.toggle('is-dimmed', !isMatch);
+        });
+      });
+
+      pill.addEventListener('mouseleave', clearSkillHighlight);
+    });
+
+    skillsList.addEventListener('mouseleave', clearSkillHighlight);
+  }
+
   document.querySelectorAll('.dev-console').forEach((consoleEl) => {
     const projKey = consoleEl.dataset.project;
     const codeTarget = consoleEl.querySelector('.dev-code-target');
     const tabs = consoleEl.querySelectorAll('.dev-tab');
     const copyBtn = consoleEl.querySelector('.copy-code-btn');
+    const runBtn = consoleEl.querySelector('.run-query-btn');
+    const resultPanel = consoleEl.querySelector('.query-result-panel');
     let currentTab = 'stack';
+    let queryTimer = null;
+
+    const resetQueryState = () => {
+      if (queryTimer) {
+        clearTimeout(queryTimer);
+        queryTimer = null;
+      }
+      if (runBtn) {
+        runBtn.disabled = false;
+        runBtn.textContent = '▶ Run Query';
+      }
+      if (resultPanel) {
+        resultPanel.hidden = true;
+        resultPanel.classList.remove('is-visible');
+      }
+    };
 
     const setTab = (tabKey) => {
       currentTab = tabKey;
@@ -876,6 +1149,12 @@ document.addEventListener('DOMContentLoaded', () => {
         t.classList.toggle('is-active', active);
         t.setAttribute('aria-selected', String(active));
       });
+      if (runBtn) {
+        runBtn.hidden = tabKey !== 'query';
+      }
+      if (tabKey !== 'query') {
+        resetQueryState();
+      }
     };
 
     setTab('stack');
@@ -883,6 +1162,37 @@ document.addEventListener('DOMContentLoaded', () => {
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => setTab(tab.dataset.consoleTab));
     });
+
+    if (runBtn && resultPanel) {
+      runBtn.addEventListener('click', () => {
+        const resultData = QUERY_RESULTS[projKey];
+        if (!resultData || runBtn.disabled) return;
+        if (queryTimer) clearTimeout(queryTimer);
+
+        runBtn.disabled = true;
+        runBtn.textContent = 'Running...';
+        resultPanel.classList.remove('is-visible');
+
+        queryTimer = setTimeout(() => {
+          queryTimer = null;
+          const headCells = resultData.columns.map((col) => `<th>${col}</th>`).join('');
+          const bodyRows = resultData.rows
+            .map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join('')}</tr>`)
+            .join('');
+
+          resultPanel.innerHTML =
+            `<div class="query-result-head"><span class="query-result-badge">${resultData.badge}</span></div>` +
+            `<div class="query-table-wrap"><table class="query-table"><thead><tr>${headCells}</tr></thead><tbody>${bodyRows}</tbody></table></div>`;
+
+          resultPanel.hidden = false;
+          requestAnimationFrame(() => {
+            resultPanel.classList.add('is-visible');
+          });
+          runBtn.disabled = false;
+          runBtn.textContent = '▶ Run Query';
+        }, 260);
+      });
+    }
 
     if (copyBtn) {
       copyBtn.addEventListener('click', async () => {
@@ -903,8 +1213,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   });
-
-  // Scroll-In and Scroll-Out Animations
   const revealBlocks = document.querySelectorAll('.reveal-block');
   if ('IntersectionObserver' in window) {
     const revealObs = new IntersectionObserver(
@@ -922,8 +1230,6 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     revealBlocks.forEach((el) => el.classList.add('is-visible'));
   }
-
-  // Fluid iPhone-Style Spring Pill Slider Helper
   function moveSlider(sliderEl, targetEl) {
     if (!sliderEl) return;
     if (!targetEl) {
@@ -934,8 +1240,6 @@ document.addEventListener('DOMContentLoaded', () => {
     sliderEl.style.width = `${targetEl.offsetWidth}px`;
     sliderEl.style.transform = `translate3d(${targetEl.offsetLeft}px, 0, 0)`;
   }
-
-  // Education Tabs Switcher with iPhone Fluid Slider
   const eduTabsWrap = document.getElementById('eduTabs');
   const eduSlider = document.getElementById('eduSlider');
   const eduTabs = document.querySelectorAll('.edu-tab');
@@ -961,8 +1265,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   });
-
-  // One-click Email Copy
   const copyHeroBtn = document.getElementById('copyEmailHeroBtn');
   const copyFooterBtn = document.getElementById('copyEmailFooterBtn');
   const copyToast = document.getElementById('copyToast');
@@ -1002,8 +1304,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (copyFooterBtn) {
     copyFooterBtn.addEventListener('click', () => copyEmail(copyFooterBtn.dataset.email, copyFooterBtn));
   }
-
-  // Working Mailto Contact Form Handler
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
 
@@ -1027,8 +1327,6 @@ document.addEventListener('DOMContentLoaded', () => {
       contactForm.reset();
     });
   }
-
-  // Mobile Menu Drawer
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileNav = document.getElementById('mobileNav');
 
@@ -1046,8 +1344,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
-
-  // Fluid iPhone-Style Navbar Pill Highlight (Glides smoothly on scroll, hover & click)
   const sections = document.querySelectorAll('main > section[id]');
   const navPill = document.getElementById('navPill');
   const navSlider = document.getElementById('navSlider');
@@ -1113,9 +1409,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (activeEduTab) moveSlider(eduSlider, activeEduTab);
     });
   }
-
-  // Fullscreen Resume PDF Viewer Modal
   const openResumeBtn = document.getElementById('openResumeFullscreenBtn');
+  const resumeDocPreviewBtn = document.getElementById('resumeDocPreviewBtn');
   const closeResumeBtn = document.getElementById('closeResumeFullscreenBtn');
   const resumeModal = document.getElementById('resumeFullscreenModal');
   let resumeLastFocus = null;
@@ -1140,6 +1435,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (openResumeBtn) {
     openResumeBtn.addEventListener('click', openResumeFullscreen);
   }
+  if (resumeDocPreviewBtn) {
+    resumeDocPreviewBtn.addEventListener('click', () => {
+      if (openResumeBtn) openResumeBtn.click();
+      else openResumeFullscreen();
+    });
+  }
   if (closeResumeBtn) {
     closeResumeBtn.addEventListener('click', closeResumeFullscreen);
   }
@@ -1149,8 +1450,6 @@ document.addEventListener('DOMContentLoaded', () => {
       closeSkillModal();
     }
   });
-
-  // 3D Shape Skill Modal Listeners
   const skillModal = document.getElementById('skillModal');
   const closeSkillBtn = document.getElementById('closeSkillModalBtn');
   const skillSwitcher = document.getElementById('skillModalSwitcher');
@@ -1170,7 +1469,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Light / Dark Grid Theme Toggle
   const themeBtn = document.getElementById('themeToggleBtn');
   const themeLabel = themeBtn ? themeBtn.querySelector('.theme-label') : null;
   const rootEl = document.documentElement;
@@ -1185,10 +1483,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (themeLabel) {
       themeLabel.textContent = isDark ? 'Light' : 'Dark';
     }
+    if (typeof window.update3DTheme === 'function') {
+      window.update3DTheme(isDark);
+    }
     try {
       localStorage.setItem('portfolio-theme', theme);
     } catch {
-      // ignore storage errors
+      return;
     }
   }
 
